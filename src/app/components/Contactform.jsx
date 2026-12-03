@@ -234,6 +234,11 @@ export default function ContactForm({
       try {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "lead_form" });
+        window.dataLayer.push({
+          event: "form_submission_success",
+          form_name: "contact_us_form",
+          lead_source: "website_form",
+        });
       } catch {
         // Analytics must not change the outcome of a successful submission.
       }
