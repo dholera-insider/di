@@ -470,6 +470,7 @@ const Hero = () => {
                 ======================================== */}
                 <div className="mt-6 flex lg:mt-7">
                   <a
+                    id="get-free-consultation-btn"
                     href="https://wa.me/919211820887?text=Hello%2C%20I%20am%20interested%20in%20buying%20a%20plot%20in%20Dholera.%20Please%20share%20the%20details."
                     target="_blank"
                     rel="noopener noreferrer"
