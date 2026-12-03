@@ -216,6 +216,7 @@ export default function DubaiNriClient() {
               </p>
 
               <a
+                id="dubai-book-plot-btn"
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"

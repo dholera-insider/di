@@ -43,6 +43,7 @@ export default function CTAsection() {
               Get Project Details
             </a>
             <button
+              id="get-project-details-btn"
               type="button"
               onClick={() => setIsContactFormOpen(true)}
               aria-haspopup="dialog"
