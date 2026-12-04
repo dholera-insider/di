@@ -106,7 +106,12 @@ async function BlogPosts({ searchParams }) {
     console.error("Error fetching blogs:", error);
   }
 
-  const safePosts = posts.filter((post) => post?.slug?.current);
+  // Sort by the card's date before pagination, with undated posts last.
+  const safePosts = posts.filter((post) => post?.slug?.current).sort((a, b) => {
+    const dateA = Date.parse(a.publishedAt || a._createdAt) || 0;
+    const dateB = Date.parse(b.publishedAt || b._createdAt) || 0;
+    return dateB - dateA;
+  });
   const totalPages = Math.max(1, Math.ceil(safePosts.length / BLOGS_PER_PAGE));
   if (!fetchError && currentPage > totalPages) notFound();
 
