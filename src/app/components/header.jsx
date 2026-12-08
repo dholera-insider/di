@@ -87,6 +87,7 @@ const Header = () => {
 
     { name: "About", href: "/about-us" },
     { name: "Gallery", href: "/gallery" },
+    { name: "Dholera Events", href: "/dholera-events" },
 
   ];
 

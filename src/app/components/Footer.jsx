@@ -28,6 +28,10 @@ const quickLinks = [
     href: "/dholera-sir-blogs",
   },
   {
+    label: "Dholera Event",
+    href: "/dholera-events",
+  },
+  {
     label: "Contact Us",
     href: "/contact",
   },
