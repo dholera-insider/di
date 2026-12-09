@@ -2,28 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { getImageProps } from "next/image";
-import { Check, UserRound, X } from "lucide-react";
+import { CalendarDays, Check, Clock, UserRound, X } from "lucide-react";
 import InternationalPhoneInput, {
   getInternationalPhoneValue,
   isValidInternationalPhone,
 } from "./InternationalPhoneInput";
-import desktopArtwork from "../assets/event/Dholera-Investor-Meetup-desktop.png";
-import mobileArtwork from "../assets/event/Dholera-Investor-Meetup-Mobile.png";
 import styles from "./EventConsultationPopup.module.css";
-
-const artworkAlt =
-  "Dholera investor meetup, 21–22 November 2026, Sector 48, Gurgaon, 9:00 AM–8:00 PM IST.";
-const { props: desktopImage } = getImageProps({
-  src: desktopArtwork,
-  alt: artworkAlt,
-  sizes: "min(960px, calc(100vw - 48px))",
-});
-const { props: mobileImage } = getImageProps({
-  src: mobileArtwork,
-  alt: artworkAlt,
-  sizes: "min(360px, calc(100vw - 32px))",
-});
 
 // Reuse the site's CAPTCHA script without resetting any other form's widget.
 function loadRecaptcha() {
@@ -67,8 +51,6 @@ export default function EventConsultationPopup({ onClose }) {
   useEffect(() => {
     mountedRef.current = true;
     const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     dialogRef.current?.focus({ preventScroll: true });
 
     const handleKeyDown = (event) => {
@@ -96,7 +78,6 @@ export default function EventConsultationPopup({ onClose }) {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       mountedRef.current = false;
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
       if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
       if (widgetIdRef.current !== null) {
@@ -212,14 +193,33 @@ export default function EventConsultationPopup({ onClose }) {
           <X size={20} aria-hidden="true" />
         </button>
 
-        <div className={styles.artwork}>
-          <picture>
-            <source media="(min-width: 768px)" srcSet={desktopImage.srcSet} sizes={desktopImage.sizes} />
-            {/* getImageProps supplies responsive Next.js image optimization to this picture. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...mobileImage} className={styles.artworkImage} alt={artworkAlt} />
-          </picture>
-        </div>
+        <section className={styles.eventPanel} aria-labelledby="event-consultation-heading">
+          <h2 id="event-consultation-heading" className={styles.eventTitle}>
+            Dholera<br />{" "}Investors Day
+          </h2>
+          <span className={styles.eventAccent} aria-hidden="true" />
+          <div className={styles.eventDetails}>
+            <div className={styles.eventDetail}>
+              <CalendarDays size={22} aria-hidden="true" />
+              <p className={styles.eventSchedule}>
+                <time dateTime="2026-12-12">12<sup>th</sup> Dec 2026</time>
+                <span className={styles.eventVenue}>
+                  <span aria-hidden="true">|</span>
+                  <span>Sector 48, Gurgaon</span>
+                </span>
+              </p>
+            </div>
+            <div className={styles.eventDetail}>
+              <Clock size={22} aria-hidden="true" />
+              <p>
+                <time dateTime="2026-12-12T10:00:00+05:30">10:00 AM</time>
+                {" – "}
+                <time dateTime="2026-12-12T19:00:00+05:30">7:00 PM</time>
+                {" IST"}
+              </p>
+            </div>
+          </div>
+        </section>
 
         <section className={styles.formPanel}>
           {isSuccess ? (
@@ -282,7 +282,12 @@ export default function EventConsultationPopup({ onClose }) {
                 {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
 
                 <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
-                  {isSubmitting ? "Verifying & submitting…" : "Book Now"}
+                  {isSubmitting ? "Verifying & submitting…" : (
+                    <>
+                      <span className={styles.desktopCta}>Book Now</span>
+                      <span className={styles.mobileCta}>Book Your Consultation</span>
+                    </>
+                  )}
                 </button>
               </form>
             </>

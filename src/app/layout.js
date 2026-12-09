@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Script from "next/script";
 import Whatsapp from "./components/whatsapp";
 import TimedContactForm from "./components/TimedContactForm";
+import HomePopupController from "./components/HomePopupController";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -53,6 +54,7 @@ export default function RootLayout({ children }) {
 
         <Header />
         {children}
+        <HomePopupController />
         <TimedContactForm />
         <Footer />
         <Whatsapp />

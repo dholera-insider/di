@@ -6,7 +6,6 @@
   place-items: center;
   padding: 16px;
   background: rgb(5 26 58 / 72%);
-  overscroll-behavior: contain;
 }
 
 .dialog {
@@ -17,6 +16,7 @@
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  border: 3px solid #fff;
   border-radius: 18px;
   background: #fff;
   color: #051a3a;
@@ -44,13 +44,40 @@
 .closeButton:focus-visible,
 .submitButton:focus-visible { outline: 3px solid #d99e16; outline-offset: 3px; }
 
-/* The updated mobile artwork's blue section ends at pixel 920 of 1536. */
-.artwork {
-  aspect-ratio: 1024 / 920;
-  overflow: hidden;
+.eventPanel {
+  min-width: 0;
+  padding: 24px 18px;
+  border-radius: 15px 15px 0 0;
+  background: linear-gradient(120deg, #05244b, #00295b);
+  color: #fff;
 }
 
-.artworkImage { display: block; width: 100%; height: auto; }
+.eventTitle {
+  margin: 0;
+  padding-right: 44px;
+  font-size: clamp(27px, 8vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.7px;
+}
+
+.eventAccent {
+  display: block;
+  width: 84px;
+  height: 8px;
+  margin: 14px 0 18px;
+  border-radius: 99px;
+  background: #ffdf00;
+}
+
+.eventDetails { display: flex; flex-direction: column; gap: 10px; }
+.eventDetail { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.eventDetail > svg { flex: 0 0 22px; color: #ffdf00; }
+.eventDetail p { min-width: 0; margin: 0; }
+.eventSchedule { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; }
+.eventDetail time { white-space: nowrap; }
+.eventDetail sup { position: relative; top: -0.35em; font-size: 65%; line-height: 0; vertical-align: baseline; }
+.eventVenue { display: inline-flex; gap: 8px; }
 
 .formPanel { min-width: 0; padding: 18px 20px 22px; }
 .title { margin: 0; font-size: clamp(20px, 5.6vw, 24px); font-weight: 800; line-height: 1.15; letter-spacing: -0.6px; }
@@ -150,6 +177,7 @@
 .submitButton { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 4px; padding: 10px 12px; border: 0; border-radius: 8px; background: #ffc13c; color: #051a3a; font-size: 16px; font-weight: 800; line-height: 1.35; cursor: pointer; }
 .submitButton:hover { background: #f6b522; }
 .submitButton:disabled { opacity: .7; cursor: wait; }
+.mobileCta { display: none; }
 .verification:not([hidden]) { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .verification p { margin: 0; color: #495367; font-size: 12px; line-height: 1.5; }
 .error { margin: 0; padding: 10px 12px; border-radius: 6px; background: #fff2f0; color: #b42318; font-size: 13px; line-height: 1.5; }
@@ -159,12 +187,27 @@
 .success p { margin: 0; color: #495367; font-size: 15px; line-height: 1.6; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
+@media (max-width: 767px) {
+  .eventTitle { padding-right: 0; text-align: left; }
+  .eventAccent { margin-left: 0; margin-right: auto; }
+  .closeButton { border: 0; background: transparent; color: #fff; }
+  .closeButton:hover { background: transparent; color: #ffdf00; }
+  /* Keep the dialog's accessible name while hiding the repeated form heading. */
+  .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .formPanel > .accent, .desktopCta { display: none; }
+  .phoneContainer .phoneInput { padding-left: 60px !important; }
+  .mobileCta { display: inline; }
+}
+
 @media (min-width: 768px) {
   .backdrop { padding: 24px; }
-  .dialog { max-width: 960px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
-  .artwork { aspect-ratio: 1758 / 895; }
-  /* The white panel begins at pixel 1066 of the 1758px desktop artwork. */
-  .formPanel { position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; justify-content: center; width: 39.36%; overflow-y: auto; padding: 48px clamp(20px, 2.5vw, 32px) 32px; }
+  .dialog { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); max-width: 860px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+  .eventPanel { display: flex; flex-direction: column; justify-content: center; min-height: 420px; padding: 44px 28px; border-radius: 15px 0 0 15px; }
+  .eventTitle { padding-right: 0; font-size: clamp(32px, 4vw, 40px); }
+  .eventAccent { width: 96px; height: 9px; margin: 20px 0 24px; }
+  .eventDetails { gap: 14px; }
+  .eventDetail { font-size: 14px; }
+  .formPanel { display: flex; flex-direction: column; justify-content: center; justify-content: safe center; padding: 48px clamp(20px, 2.5vw, 32px) 32px; }
   .title { flex-shrink: 0; font-size: clamp(22px, 2.4vw, 30px); }
   .titleBreak { display: block; }
   .accent { margin: 14px 0 22px; }
