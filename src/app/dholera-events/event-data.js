@@ -6,11 +6,11 @@ import eventSix from "@/app/assets/event/event 6.webp";
 import eventSeven from "@/app/assets/event/event 7.webp";
 import eventEight from "@/app/assets/event/event 8.webp";
 
-// Keep the hero unchanged and use only the approved discussion photos below it.
+// Use a different discussion photo for the hero without changing the gallery.
 // The posed investor portraits (event 5 and event 9) remain excluded.
 export const heroImage = {
-  image: eventThree,
-  alt: "Investors and the Dholera team in discussion at a meetup",
+  image: eventOne,
+  alt: "Investors speaking one on one with a Dholera expert at an event",
 };
 
 export const eventBlogImages = [
@@ -20,42 +20,76 @@ export const eventBlogImages = [
 
 export const eventBackgroundImage = eventEight;
 
-// Keep event dates in one place so the page and its FAQs stay consistent.
+// Keep event details consistent across the page sections.
 export const upcomingEvent = {
-  title: "Dholera Investor Meetup",
+  title: "DholeraNowOrNever",
   date: "12 December 2026",
   dateTime: "2026-12-12",
   day: "12",
   month: "December",
   year: "2026",
-  time: "10 am to 7 pm IST",
+  time: "10:00 AM–7:00 PM (IST)",
   location: "Sector 48, Gurgaon",
 };
 
+export const heroHighlights = [
+  "One on One Expert Consultation",
+  "Explore investment options",
+  "Legal Documentation Verification",
+  "Virtual meets for NRIs",
+];
+
 export const topics = [
   {
-    title: "Latest Dholera Smart City Development",
-    label: "Smart City development",
+    label: "Dholera Smart City development",
     description:
-      "Understand Dholera SIR, its infrastructure projects, industrial development and planned growth.",
+      "Understand Dholera's master plan, industrial development, infrastructure progress and long term vision.",
   },
   {
-    title: "Residential Plot & Bulk Land Investment Opportunities",
-    label: "Residential & bulk land opportunities",
+    label: "Residential & Bulk land investment options",
     description:
-      "Explore factors such as plot location, connectivity, land use, surrounding infrastructure and development status.",
+      "Explore residential plotting projects based on your budget, location preferences and investment objectives.",
   },
   {
-    title: "Legal Documentation",
-    label: "Legal documentation",
+    label: "Infrastructure & Connectivity",
     description:
-      "Learn about ownership verification, title checks, land-use permissions, applicable approvals and registry procedures.",
+      "Learn about Dholera International Airport, Ahmedabad–Dholera Expressway, the Tata Semiconductor project and other major developments shaping the region.",
   },
   {
-    title: "Expert Guidance",
-    label: "Expert guidance",
+    label: "Legal documentation & Property Verification",
     description:
-      "Get answers to your questions about Dholera's property market and the process of evaluating a plot.",
+      "Understand land ownership records, title documents, NA permissions, NOCs, approved plan layouts and property registration.",
+  },
+  {
+    label: "Investment Potential & Location Analysis",
+    description:
+      "Explore different growth corridors, project locations, investment timelines and factors that may influence future property value.",
+  },
+  {
+    label: "One on One Expert Consultation",
+    description:
+      "Discuss your investment goals, budget and property related questions directly with Dholera experts.",
+  },
+];
+
+export const virtualAttendanceSteps = [
+  {
+    title: "Register Online",
+    description: "Share your contact details and country of residence.",
+  },
+  {
+    title: "Connect with Our Team",
+    description: "Our team will coordinate a suitable consultation slot with you.",
+  },
+  {
+    title: "Attend a Virtual Session",
+    description:
+      "Discuss Dholera's development, residential projects, pricing and documentation with our experts.",
+  },
+  {
+    title: "Explore Your Investment Options",
+    description:
+      "Evaluate available opportunities and decide on your next steps at your own pace.",
   },
 ];
 
@@ -101,7 +135,7 @@ export const pastEvents = [
 
 // A shared photo collection avoids assigning unverified dates to individual photos.
 export const eventGallery = [
-  heroImage,
+  { image: eventThree, alt: "Investors and the Dholera team in discussion at a meetup" },
   ...eventBlogImages,
   { image: eventFour, alt: "Investors reviewing information with a Dholera representative" },
   { image: eventSix, alt: "The team answering investor questions around the table" },
@@ -111,32 +145,33 @@ export const eventGallery = [
 
 export const eventFaqs = [
   {
-    question: "What are Dholera Now or Never Investor Events?",
+    question: "What is the Dholera Investor Event?",
     answer:
-      "Dholera Now Or Never is an investor meetup where participants learn about Dholera Smart City, infrastructure development, residential plots, property documentation and investment considerations.",
+      "The Dholera Investor Event is an investor focused meetup designed to help NRIs understand Dholera Smart City's development, investment opportunities, infrastructure and the property buying process.",
   },
   {
-    question: "What is covered at Dholera Investor Events in Gurgaon?",
+    question: "Can NRIs attend the Dholera Investor Event online?",
     answer:
-      "The discussions cover Dholera Smart City development, infrastructure, residential plots and bulk land opportunities, legal documentation and questions for the team. The exact topics may vary by event.",
+      "NRIs can attend a virtual consultation through Dholera Insider and connect with experts without travelling to India.",
   },
   {
-    question: "Who can attend Dholera Investor Events?",
+    question: "Can NRIs buy residential plots in Dholera?",
     answer:
-      "Individual investors, business owners, professionals, NRIs and first-time property buyers interested in Dholera can attend, subject to event participation conditions.",
+      "Yes. Eligible NRIs can purchase permitted residential properties in India, subject to FEMA regulations and other applicable laws.",
   },
   {
-    question: "When is the next Dholera Investor Event?",
+    question: "What investment opportunities can NRIs explore at the event?",
     answer:
-      `The ${upcomingEvent.title} is on ${upcomingEvent.date}, from ${upcomingEvent.time}, in ${upcomingEvent.location}.`,
+      "You can explore residential plot projects, compare locations, understand project pricing and discuss opportunities aligned with your investment objectives.",
   },
   {
-    question: "How can I register for a Dholera Investor Event?",
-    answer: "Use the form above to register your interest in the meetup.",
+    question: "Do NRIs need to invest after attending the event?",
+    answer:
+      "No. The event is designed to provide information and guidance so that you can evaluate your options before making a decision.",
   },
   {
-    question: "Can I learn about residential plots in Dholera?",
+    question: "How can I register for the Dholera Investor Event?",
     answer:
-      "Yes. Residential plot locations, property documentation, land use and investment considerations are among the intended discussion topics. Topics may vary by event.",
+      "Complete the registration form on this page. Our team will contact you with event information and available consultation slots.",
   },
 ];

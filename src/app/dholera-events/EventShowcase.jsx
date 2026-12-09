@@ -128,8 +128,6 @@ export default function EventShowcase({ heading }) {
               <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-[#6C7484]"><MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />{selectedEvent.location}</p>
               <p className="mt-4 text-sm leading-7 text-[#6C7484]">{selectedEvent.description}</p>
               {selectedEvent.collaboration && <p className="mt-3 text-xs leading-6 text-[#6C7484]">{selectedEvent.collaboration}</p>}
-              <p className="mt-4 text-xs leading-6 text-[#6C7484]">Photos from our investor meetup collection.</p>
-              {selectedEvent.video && <a href={selectedEvent.video} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F6C343] px-4 py-2.5 text-xs font-extrabold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#051A3A]">Watch event highlights <Play aria-hidden="true" className="h-3.5 w-3.5" /><span className="sr-only"> (opens in a new tab)</span></a>}
             </div>
           </div>
         )}
