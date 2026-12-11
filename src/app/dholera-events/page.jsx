@@ -16,6 +16,7 @@ import {
 import PageSchema from "@/app/components/PageSchema";
 import EventRegistration from "./EventRegistration";
 import EventShowcase from "./EventShowcase";
+import EventBlogs from "./EventBlogs";
 import {
   eventBackgroundImage,
   eventFaqs,
@@ -210,25 +211,7 @@ export default function DholeraEventsPage() {
         <EventShowcase heading={<SectionHeading id="past-events-heading">Our <span className={goldText}>Successful Events</span></SectionHeading>} />
       </section>
 
-
-      {/* <section aria-labelledby="event-faq-heading" className="site-gutter mx-auto max-w-7xl pb-12 sm:pb-16">
-        <div className="rounded-2xl border border-[#051A3A]/5 bg-[#FAF8F3] p-6 sm:p-8 lg:p-10">
-          <h2 id="event-faq-heading" className={sectionHeadingClass}>FAQs</h2>
-          <div className="mt-6 divide-y divide-[#051A3A]/10">
-            {eventFaqs.map(({ question, answer }, index) => (
-              <details key={question} className="group">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#051A3A] sm:gap-5 [&::-webkit-details-marker]:hidden">
-                  <span className={`shrink-0 text-xs font-extrabold tabular-nums ${goldText}`}>{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="flex-1 text-sm font-bold leading-6">{question}</h3>
-                  <Plus aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" />
-                </summary>
-                <p className="pb-5 pl-7 pr-5 text-sm leading-7 text-[#6C7484] sm:pl-9">{answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section> */}
-
+      <EventBlogs />
 
       <section
         aria-labelledby="event-faq-heading"
