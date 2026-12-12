@@ -106,11 +106,28 @@ export async function POST(request) {
     });
   }
 
-  // Keep local development support scoped to this modal and loopback hosts.
+  const isContactPage = body?.formType === "contact-page";
+  const country = typeof body?.country === "string" ? body.country.trim() : "";
+
+  if (isContactPage && (!country || country.length > 100)) {
+    return reply(400, {
+      success: false,
+      message: "Please enter your country of residence.",
+    });
+  }
+
+  if (isContactPage && !/^\+\d{8,15}$/.test(phone)) {
+    return reply(400, {
+      success: false,
+      message: "Please enter a valid international phone number.",
+    });
+  }
+
+  // Keep local development support scoped to these forms and loopback hosts.
   // A client-provided form type alone must never skip production verification.
   const isLocalDevelopment =
     process.env.NODE_ENV === "development" &&
-    body?.formType === "contact-modal" &&
+    ["contact-modal", "contact-page"].includes(body?.formType) &&
     ["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname);
 
   if (!token && !isLocalDevelopment) {
@@ -244,13 +261,17 @@ export async function POST(request) {
             name: fullName,
             phone,
             source: "Dholera Insider",
+            ...(isContactPage ? { country } : {}),
           },
 
-          source: "Dholera Insider Website",
+          source: isContactPage
+            ? "Dholera Insider Website - Contact Form"
+            : "Dholera Insider Website",
 
           tags: [
             "Dholera Investment",
             "Website Lead",
+            ...(isContactPage ? ["Contact Form"] : []),
           ],
         }),
       },

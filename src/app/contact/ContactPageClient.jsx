@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState ,useId } from "react";
+import { useEffect, useRef, useState, useId } from "react";
 
 import {
   CheckCircle2,
@@ -31,107 +31,163 @@ const discussionPoints = [
 const initialFormData = {
   fullName: "",
   country: "",
-  email: "",
   phone: "",
-  interestedProject: "",
-  message: "",
 };
 
 export default function ContactPageClient({ faqs = [] }) {
   const [formData, setFormData] = useState(initialFormData);
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
-  const [submissionCount, setSubmissionCount] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [isLocalDevelopment, setIsLocalDevelopment] = useState(false);
   const recaptchaRef = useRef(null);
+  const widgetIdRef = useRef(null);
+  const submittingRef = useRef(false);
+  const mountedRef = useRef(false);
+  const submissionHistoryRef = useRef({ count: 0, time: 0 });
   const countryEditedRef = useRef(false);
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   const [openIndex, setOpenIndex] = useState(-1);
   const headingId = useId();
+  const hasValidFields = Boolean(
+    formData.fullName.trim() &&
+    formData.fullName.trim().length <= 200 &&
+    formData.country.trim() &&
+    formData.country.trim().length <= 100 &&
+    isValidInternationalPhone(formData.phone)
+  );
+  const verificationEligible = hasValidFields && !isLocalDevelopment && !showSuccess;
+  const verificationEligibleRef = useRef(false);
 
   useEffect(() => {
-    const loadRecaptcha = () => {
-      if (typeof window !== "undefined" && !window.grecaptcha && siteKey) {
-        const existingScript = document.querySelector(
-          'script[src="https://www.google.com/recaptcha/api.js"]',
-        );
+    mountedRef.current = true;
 
-        if (existingScript) {
-          existingScript.addEventListener(
-            "load",
-            () => setRecaptchaLoaded(true),
-            { once: true },
-          );
-          return;
+    try {
+      submissionHistoryRef.current = {
+        count: Number(localStorage.getItem("formSubmissionCount")) || 0,
+        time: Number(localStorage.getItem("lastSubmissionTime")) || 0,
+      };
+    } catch {
+      // Storage restrictions must not prevent an enquiry from reaching CRM.
+    }
+
+    setIsLocalDevelopment(
+      process.env.NODE_ENV === "development" &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
+    );
+
+    return () => {
+      mountedRef.current = false;
+      if (widgetIdRef.current !== null) {
+        try {
+          window.grecaptcha?.reset(widgetIdRef.current);
+        } catch {
+          // The widget may already have been removed during navigation.
         }
+      }
+    };
+  }, []);
 
-        const script = document.createElement("script");
+  useEffect(() => {
+    verificationEligibleRef.current = verificationEligible;
+    if (!verificationEligible) {
+      setRecaptchaLoaded(false);
+      setRecaptchaToken("");
+      if (widgetIdRef.current !== null && !showSuccess) {
+        try {
+          window.grecaptcha?.reset(widgetIdRef.current);
+        } catch {
+          // Ignore a widget that has already been removed.
+        }
+      }
+      return;
+    }
+
+    let readinessTimer;
+    let script;
+    let attempts = 0;
+    let cancelled = false;
+
+    const loadingFailed = () => {
+      window.clearTimeout(readinessTimer);
+      if (cancelled || !mountedRef.current) return;
+      setRecaptchaLoaded(false);
+      setRecaptchaToken("");
+      setErrorMessage(
+        "Verification could not load. Please check your connection and refresh the page.",
+      );
+    };
+
+    const renderWhenReady = () => {
+      if (cancelled || !mountedRef.current) return;
+      if (typeof window.grecaptcha?.render !== "function") {
+        if (attempts++ < 150) {
+          readinessTimer = window.setTimeout(renderWhenReady, 100);
+        } else {
+          loadingFailed();
+        }
+        return;
+      }
+
+      try {
+        if (widgetIdRef.current === null) {
+          widgetIdRef.current = window.grecaptcha.render(recaptchaRef.current, {
+            sitekey: siteKey,
+            theme: "light",
+            size: "compact",
+            callback: (token) => {
+              if (!mountedRef.current || !verificationEligibleRef.current) return;
+              setRecaptchaToken(token);
+              setErrorMessage("");
+            },
+            "expired-callback": () => {
+              if (!mountedRef.current || !verificationEligibleRef.current || submittingRef.current) return;
+              setRecaptchaToken("");
+              setErrorMessage("Verification expired. Please verify again.");
+            },
+            "error-callback": () => {
+              if (!mountedRef.current || !verificationEligibleRef.current || submittingRef.current) return;
+              setRecaptchaToken("");
+              setErrorMessage("Verification failed. Please try again.");
+            },
+          });
+        }
+        setRecaptchaLoaded(true);
+      } catch {
+        loadingFailed();
+      }
+    };
+
+    if (!siteKey) {
+      setErrorMessage("Verification is temporarily unavailable. Please contact us directly.");
+    } else {
+      script = document.querySelector('script[src^="https://www.google.com/recaptcha/api.js"]');
+      if (!script && typeof window.grecaptcha?.render !== "function") {
+        script = document.createElement("script");
         script.src = "https://www.google.com/recaptcha/api.js";
         script.async = true;
         script.defer = true;
-        script.onload = () => setRecaptchaLoaded(true);
-        script.onerror = () => {
-          console.error("Failed to load reCAPTCHA script");
-          setRecaptchaLoaded(true);
-        };
         document.head.appendChild(script);
-      } else {
-        setRecaptchaLoaded(true);
       }
-    };
-
-    loadRecaptcha();
-
-    if (typeof window !== "undefined") {
-      const storedCount = Number.parseInt(
-        localStorage.getItem("formSubmissionCount") || "0",
-        10,
-      );
-      const storedSubmissionTime = Number.parseInt(
-        localStorage.getItem("lastSubmissionTime") || "0",
-        10,
-      );
-
-      if (storedSubmissionTime) {
-        const hoursPassed =
-          (Date.now() - storedSubmissionTime) / (1000 * 60 * 60);
-
-        if (hoursPassed >= 24) {
-          setSubmissionCount(0);
-          localStorage.setItem("formSubmissionCount", "0");
-          localStorage.setItem("lastSubmissionTime", Date.now().toString());
-        } else {
-          setSubmissionCount(storedCount);
-          setIsDisabled(storedCount >= 3);
-        }
-      } else {
-        setSubmissionCount(storedCount);
-        setIsDisabled(storedCount >= 3);
-      }
+      script?.addEventListener("error", loadingFailed);
+      renderWhenReady();
     }
 
     return () => {
-      if (
-        typeof window !== "undefined" &&
-        window.grecaptcha &&
-        recaptchaRef.current
-      ) {
-        try {
-          window.grecaptcha.reset();
-        } catch (error) {
-          console.error("reCAPTCHA cleanup error:", error);
-        }
-      }
+      cancelled = true;
+      window.clearTimeout(readinessTimer);
+      script?.removeEventListener("error", loadingFailed);
     };
-  }, [siteKey]);
+  }, [siteKey, verificationEligible, showSuccess]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     if (name === "country") countryEditedRef.current = true;
     setFormData((currentData) => ({ ...currentData, [name]: value }));
     setErrorMessage("");
+    setShowSuccess(false);
   };
 
   const validateForm = () => {
@@ -144,11 +200,8 @@ export default function ContactPageClient({ faqs = [] }) {
       return false;
     }
 
-    if (
-      formData.email &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
-    ) {
-      setErrorMessage("Please enter a valid email address");
+    if (formData.fullName.trim().length > 200 || formData.country.trim().length > 100) {
+      setErrorMessage("Please check your name and country.");
       return false;
     }
 
@@ -157,11 +210,13 @@ export default function ContactPageClient({ faqs = [] }) {
       return false;
     }
 
-    if (submissionCount >= 3) {
+    const history = submissionHistoryRef.current;
+    if (Date.now() - history.time >= 24 * 60 * 60 * 1000) {
+      submissionHistoryRef.current = { count: 0, time: 0 };
+    } else if (history.count >= 3) {
       setErrorMessage(
         "You have reached the maximum submission limit. Try again after 24 hours.",
       );
-      setIsDisabled(true);
       return false;
     }
 
@@ -764,105 +819,83 @@ export default function ContactPageClient({ faqs = [] }) {
     );
   }
 
-  const onRecaptchaSuccess = async (token) => {
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (submittingRef.current) return;
+    setErrorMessage("");
+    setShowSuccess(false);
+
+    if (!validateForm()) return;
+    if (!isLocalDevelopment && (!recaptchaLoaded || !recaptchaToken)) {
+      setErrorMessage("Please complete the verification before submitting.");
+      return;
+    }
+
+    submittingRef.current = true;
+    setIsLoading(true);
+
     try {
-      const response = await fetch(
-        "https://api.telecrm.in/enterprise/67a30ac2989f94384137c2ff/autoupdatelead",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.NEXT_PUBLIC_TELECRM_API_KEY}`,
-          },
-          body: JSON.stringify({
-            fields: {
-              name: formData.fullName,
-              country: formData.country,
-              phone: getInternationalPhoneValue(formData.phone),
-              email: formData.email || "",
-              source: "Dholera Insider",
-              message: formData.message || "",
-              interestedIn: formData.interestedProject || "",
-            },
-            source: "Dholera Insider Website - Contact Form",
-            tags: ["Dholera Investment", "Website Lead", "Contact Form"],
-            recaptchaToken: token,
-          }),
-        },
-      );
-
-      const responseText = await response.text();
-
-      if (!response.ok) {
-        throw new Error(responseText || "Submission failed");
+      const response = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.fullName.trim(),
+          country: formData.country.trim(),
+          phone: getInternationalPhoneValue(formData.phone),
+          ...(!isLocalDevelopment ? { recaptchaToken } : {}),
+          formType: "contact-page",
+        }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || data?.success !== true) {
+        throw new Error(data?.message || "Unable to submit your enquiry. Please try again.");
       }
+      if (!mountedRef.current) return;
 
-      if (
-        responseText === "OK" ||
-        responseText.toLowerCase().includes("success")
-      ) {
-        setFormData(initialFormData);
-        countryEditedRef.current = false;
-        setShowSuccess(true);
-
-        const newCount = submissionCount + 1;
-        setSubmissionCount(newCount);
-        localStorage.setItem("formSubmissionCount", newCount.toString());
-        localStorage.setItem("lastSubmissionTime", Date.now().toString());
-      } else {
-        setErrorMessage("Submission received but with unexpected response");
+      setFormData(initialFormData);
+      countryEditedRef.current = false;
+      setShowSuccess(true);
+      const history = {
+        count: submissionHistoryRef.current.count + 1,
+        time: Date.now(),
+      };
+      submissionHistoryRef.current = history;
+      try {
+        localStorage.setItem("formSubmissionCount", history.count.toString());
+        localStorage.setItem("lastSubmissionTime", history.time.toString());
+      } catch {
+        // The CRM accepted the enquiry even when browser storage is unavailable.
+      }
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "lead_form" });
+        window.dataLayer.push({
+          event: "form_submission_success",
+          form_name: "contact_page_form",
+          lead_source: "website_form",
+        });
+      } catch {
+        // Analytics must not change a successful CRM submission.
       }
     } catch (error) {
-      console.error("Error submitting form:", error);
-      setErrorMessage(`Error submitting form: ${error.message}`);
+      if (mountedRef.current) {
+        setErrorMessage(error.message || "Unable to submit your enquiry. Please try again.");
+      }
     } finally {
-      setIsLoading(false);
-
-      if (window.grecaptcha && recaptchaRef.current) {
-        try {
-          window.grecaptcha.reset();
-        } catch (error) {
-          console.error("Error resetting reCAPTCHA:", error);
+      submittingRef.current = false;
+      if (mountedRef.current) {
+        setIsLoading(false);
+        setRecaptchaToken("");
+        if (widgetIdRef.current !== null) {
+          try {
+            window.grecaptcha?.reset(widgetIdRef.current);
+          } catch {
+            setRecaptchaLoaded(false);
+          }
         }
       }
     }
   };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setIsLoading(true);
-    setErrorMessage("");
-
-    if (!validateForm()) {
-      setIsLoading(false);
-      return;
-    }
-
-    if (!recaptchaLoaded || !window.grecaptcha || !siteKey) {
-      setErrorMessage(
-        "Security verification not loaded. Please refresh the page.",
-      );
-      setIsLoading(false);
-      return;
-    }
-
-    if (!recaptchaRef.current.innerHTML) {
-      try {
-        window.grecaptcha.render(recaptchaRef.current, {
-          sitekey: siteKey,
-          callback: onRecaptchaSuccess,
-          theme: "light",
-        });
-      } catch (error) {
-        console.error("Error rendering reCAPTCHA:", error);
-        setErrorMessage("Error with verification. Please try again.");
-        setIsLoading(false);
-      }
-    } else {
-      window.grecaptcha.execute();
-    }
-  };
-  
 
   const contactDetails = [
   {
@@ -1533,6 +1566,7 @@ export default function ContactPageClient({ faqs = [] }) {
                 >
                   <form
                     onSubmit={handleSubmit}
+                    aria-busy={isLoading}
                     className="
                       flex
                       w-full
@@ -1614,6 +1648,17 @@ export default function ContactPageClient({ faqs = [] }) {
                         lg:py-6
                       "
                     >
+                      {errorMessage && (
+                        <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                          {errorMessage}
+                        </div>
+                      )}
+                      {showSuccess && (
+                        <div role="status" className="mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+                          Thank you! Your enquiry has been submitted successfully. Our team will contact you shortly.
+                        </div>
+                      )}
+
                       {/* NAME + COUNTRY */}
                       <div className="grid gap-4 sm:grid-cols-2">
                         {/* Full Name */}
@@ -1640,6 +1685,8 @@ export default function ContactPageClient({ faqs = [] }) {
                             value={formData.fullName}
                             onChange={handleChange}
                             autoComplete="name"
+                            maxLength={200}
+                            disabled={isLoading}
                             required
                             placeholder="Your name"
                             className="
@@ -1692,6 +1739,8 @@ export default function ContactPageClient({ faqs = [] }) {
                             value={formData.country}
                             onChange={handleChange}
                             autoComplete="country-name"
+                            maxLength={100}
+                            disabled={isLoading}
                             required
                             placeholder="Country of residence"
                             className="
@@ -1751,11 +1800,13 @@ export default function ContactPageClient({ faqs = [] }) {
                                 : countryData?.name || currentData.country,
                             }));
                             setErrorMessage("");
+                            setShowSuccess(false);
                           }}
                           inputProps={{
                             id: "phone",
                             name: "phone",
                             placeholder: "Enter your phone number",
+                            disabled: isLoading,
                           }}
                           inputClass="!w-full !h-[48px] lg:!h-[46px] !rounded-[10px] !border !border-[#DBE2EC] !bg-[#F8FAFC] !py-3 !pl-14 !pr-4 !text-sm !text-[#051A3A] placeholder:!text-[#A4AEC0] focus:!border-[#F6C343] focus:!bg-white focus:!outline-none focus:!ring-4 focus:!ring-[#F6C343]/10"
                           buttonClass="!rounded-l-[10px] !border !border-[#DBE2EC] !bg-[#F8FAFC] hover:!bg-white"
@@ -1763,68 +1814,11 @@ export default function ContactPageClient({ faqs = [] }) {
                         />
                       </div>
 
-                      {/* =============================================
-                          MESSAGE
-                      ============================================== */}
-                      <div className="mt-4">
-                        <div
-                          className="
-                            mb-1.5
-                            flex
-                            items-center
-                            justify-between
-                          "
-                        >
-                          <label
-                            htmlFor="message"
-                            className="
-                              text-[10px]
-                              font-bold
-                              uppercase
-                              tracking-[0.06em]
-                              text-[#4D596C]
-                            "
-                          >
-                            Message
-                          </label>
-
-                          <span className="text-[10px] text-[#A0A9B9]">
-                            Optional
-                          </span>
-                        </div>
-
-                        <textarea
-                          id="message"
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          rows={4}
-                          placeholder="Tell us what you would like to know"
-                          className="
-                            min-h-[105px]
-                            w-full
-                            resize-none
-                            rounded-[10px]
-                            border
-                            border-[#DBE2EC]
-                            bg-[#F8FAFC]
-                            px-4
-                            py-3
-                            text-sm
-                            leading-6
-                            text-[#051A3A]
-                            outline-none
-                            transition-all
-                            duration-200
-
-                            placeholder:text-[#A4AEC0]
-
-                            focus:border-[#F6C343]
-                            focus:bg-white
-                            focus:ring-4
-                            focus:ring-[#F6C343]/10
-                          "
-                        />
+                      <div
+                        className={verificationEligible ? "mt-5 flex justify-center" : "hidden"}
+                        aria-hidden={!verificationEligible}
+                      >
+                        <div ref={recaptchaRef} />
                       </div>
 
                       {/* =============================================
@@ -1838,13 +1832,11 @@ export default function ContactPageClient({ faqs = [] }) {
                           border-[#E7EBF1]
                           pt-5
 
-                          sm:justify-end
-
-                          lg:mt-auto
                         "
                       >
                         <button
                           type="submit"
+                          disabled={isLoading || (verificationEligible && !recaptchaLoaded)}
                           className="
                             inline-flex
                             h-[48px]
@@ -1867,8 +1859,8 @@ export default function ContactPageClient({ faqs = [] }) {
 
                             active:translate-y-0
 
-                            sm:w-auto
-                            sm:min-w-[205px]
+                            disabled:cursor-not-allowed
+                            disabled:opacity-70
 
                             lg:h-[46px]
                           "
@@ -1894,7 +1886,7 @@ export default function ContactPageClient({ faqs = [] }) {
                             />
                           </svg>
 
-                          Request a Call Back
+                          {isLoading ? "Submitting..." : "Request a Call Back"}
                         </button>
                       </div>
                     </div>

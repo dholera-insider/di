@@ -25,6 +25,13 @@ export default function ContactForm({
   const closeTimerRef = useRef(null);
   const submissionHistoryRef = useRef({ count: 0, time: 0 });
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  const hasValidFields = Boolean(
+    formData.fullName.trim() &&
+    formData.fullName.trim().length <= 200 &&
+    isValidInternationalPhone(formData.phone)
+  );
+  const verificationEligible = hasValidFields && !isLocalDevelopment && !showPopup;
+  const verificationEligibleRef = useRef(false);
 
   const handleClose = () => {
     if (onClose && typeof onClose === 'function') {
@@ -34,9 +41,6 @@ export default function ContactForm({
 
   useEffect(() => {
     mountedRef.current = true;
-    let readinessTimer;
-    let script;
-    let attempts = 0;
 
     try {
       submissionHistoryRef.current = {
@@ -47,9 +51,47 @@ export default function ContactForm({
       // Browser storage restrictions must not prevent a CRM submission.
     }
 
+    setIsLocalDevelopment(
+      process.env.NODE_ENV === "development" &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
+    );
+
+    return () => {
+      mountedRef.current = false;
+      window.clearTimeout(closeTimerRef.current);
+      if (widgetIdRef.current !== null) {
+        try {
+          window.grecaptcha?.reset(widgetIdRef.current);
+        } catch {
+          // The widget may already have been removed when the modal closes.
+        }
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    verificationEligibleRef.current = verificationEligible;
+    if (!verificationEligible) {
+      setRecaptchaLoaded(false);
+      setRecaptchaToken("");
+      if (widgetIdRef.current !== null && !showPopup) {
+        try {
+          window.grecaptcha?.reset(widgetIdRef.current);
+        } catch {
+          // The success view may already have removed this widget.
+        }
+      }
+      return;
+    }
+
+    let readinessTimer;
+    let script;
+    let attempts = 0;
+    let cancelled = false;
+
     const loadingFailed = () => {
       window.clearTimeout(readinessTimer);
-      if (!mountedRef.current) return;
+      if (cancelled || !mountedRef.current) return;
       setRecaptchaLoaded(false);
       setRecaptchaToken("");
       setErrorMessage(
@@ -58,7 +100,7 @@ export default function ContactForm({
     };
 
     const renderWhenReady = () => {
-      if (!mountedRef.current) return;
+      if (cancelled || !mountedRef.current) return;
 
       // api.js can finish loading before the widget API is ready.
       if (typeof window.grecaptcha?.render !== "function") {
@@ -76,17 +118,17 @@ export default function ContactForm({
             sitekey: siteKey,
             theme: "dark",
             callback: (token) => {
-              if (!mountedRef.current) return;
+              if (!mountedRef.current || !verificationEligibleRef.current) return;
               setRecaptchaToken(token);
               setErrorMessage("");
             },
             "expired-callback": () => {
-              if (!mountedRef.current || submittingRef.current) return;
+              if (!mountedRef.current || !verificationEligibleRef.current || submittingRef.current) return;
               setRecaptchaToken("");
               setErrorMessage("Verification expired. Please verify again.");
             },
             "error-callback": () => {
-              if (!mountedRef.current || submittingRef.current) return;
+              if (!mountedRef.current || !verificationEligibleRef.current || submittingRef.current) return;
               setRecaptchaToken("");
               setErrorMessage("Verification failed. Please check your connection and try again.");
             },
@@ -98,15 +140,7 @@ export default function ContactForm({
       }
     };
 
-    const localDevelopment =
-      process.env.NODE_ENV === "development" &&
-      ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-    setIsLocalDevelopment(localDevelopment);
-
-    if (localDevelopment) {
-      // Production keys may not allow localhost. The server checks this too.
-      setRecaptchaLoaded(true);
-    } else if (!siteKey) {
+    if (!siteKey) {
       setErrorMessage("Verification is temporarily unavailable. Please contact us directly.");
     } else {
       // Share the existing script, but keep this form's widget and token separate.
@@ -123,19 +157,11 @@ export default function ContactForm({
     }
 
     return () => {
-      mountedRef.current = false;
+      cancelled = true;
       window.clearTimeout(readinessTimer);
-      window.clearTimeout(closeTimerRef.current);
       script?.removeEventListener("error", loadingFailed);
-      if (widgetIdRef.current !== null) {
-        try {
-          window.grecaptcha?.reset(widgetIdRef.current);
-        } catch {
-          // The widget may already have been removed when the modal closes.
-        }
-      }
     };
-  }, [siteKey]);
+  }, [siteKey, verificationEligible, showPopup]);
 
   useEffect(() => {
     const handleEscapeKey = (event) => {
@@ -157,6 +183,11 @@ export default function ContactForm({
   const validateForm = () => {
     if (!formData.fullName.trim() || !formData.phone) {
       setErrorMessage("Please fill in all fields");
+      return false;
+    }
+
+    if (formData.fullName.trim().length > 200) {
+      setErrorMessage("Please enter a name of 200 characters or fewer.");
       return false;
     }
 
@@ -390,23 +421,24 @@ export default function ContactForm({
               />
             </div>
 
-            {!isLocalDevelopment && (
-              <div className="flex justify-center">
-                <div ref={recaptchaRef}></div>
-              </div>
-            )}
+            <div
+              className={verificationEligible ? "flex justify-center" : "hidden"}
+              aria-hidden={!verificationEligible}
+            >
+              <div ref={recaptchaRef}></div>
+            </div>
 
             <button
               id="common-popup-callback-btn"
               type="submit"
-              disabled={isLoading || !recaptchaLoaded}
+              disabled={isLoading || (verificationEligible && !recaptchaLoaded)}
               className="w-full py-3 px-6 bg-[#F6C343] text-[#051A3A] rounded-lg hover:bg-[#FDFCFA] transition-all shadow-lg hover:shadow-[#F6C343]/20 font-semibold disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isLoading
                 ? "Submitting..."
-                : recaptchaLoaded
-                  ? "Get a Call Back"
-                  : "Loading..."}
+                : verificationEligible && !recaptchaLoaded
+                  ? "Loading verification..."
+                  : "Get a Call Back"}
             </button>
           </form>
         )}

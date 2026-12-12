@@ -6,6 +6,9 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
 
 export default function LatestUpdatesCarousel({ updates }) {
+  const sortedUpdates = [...updates].sort(
+    (a, b) => (Date.parse(b.dateTime) || 0) - (Date.parse(a.dateTime) || 0),
+  );
   const headingId = useId();
   const trackId = useId();
   const trackRef = useRef(null);
@@ -121,7 +124,7 @@ export default function LatestUpdatesCarousel({ updates }) {
           onKeyDown={handleKeyDown}
           className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#051A3A] sm:gap-6 [&::-webkit-scrollbar]:hidden"
         >
-          {updates.map((update) => (
+          {sortedUpdates.map((update) => (
             <li
               key={update.id}
               className="flex min-w-0 shrink-0 basis-[86%] snap-start sm:basis-[calc((100%-24px)/2)] lg:basis-[calc((100%-48px)/3)] xl:basis-[calc((100%-96px)/5)]"

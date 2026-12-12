@@ -1,4 +1,4 @@
-import { PortableText } from "@portabletext/react";
+import ArticleBodyWithCtas from "@/app/components/ArticleBodyWithCtas";
 import { urlFor } from "@/sanity/lib/image";
 import {
   getUpdates,
@@ -708,7 +708,7 @@ export default async function BlogDetail({ params }) {
               {/* Content */}
               <div className="bg-white rounded-xl shadow-2xl text-black leading-5 border border-gray-200 px-4 py-5 sm:px-5 sm:py-6 lg:px-6 lg:py-8">
                 <div className="text-xl max-w-none">
-                  <PortableText value={post.body} components={components} />
+                  <ArticleBodyWithCtas body={post.body} components={components} />
                 </div>
 
                 {/* Tags */}

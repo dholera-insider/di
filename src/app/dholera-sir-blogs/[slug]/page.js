@@ -1,4 +1,4 @@
-import { PortableText } from "@portabletext/react";
+import ArticleBodyWithCtas from "@/app/components/ArticleBodyWithCtas";
 import { urlFor } from "@/sanity/lib/image";
 import { getUpdates, projectInfo } from "@/sanity/lib/api";
 import { getArticleBySlug } from "@/lib/get-article";
@@ -700,7 +700,7 @@ export default async function Post({ params }) {
                 {/* Codex responsive UI fix: content-based padding prevents oversized blank space after Portable Text. */}
                 <div className="bg-white rounded-xl shadow-2xl px-[clamp(1rem,3vw,2rem)] pt-[clamp(1.5rem,3vw,2.5rem)] pb-[clamp(1rem,2vw,1.5rem)] border border-gray-200">
                   <div className="max-w-none text-[clamp(1rem,1.4vw,1.125rem)] leading-[1.7] [&>*:last-child]:mb-0">
-                    <PortableText value={post.body} components={components} />
+                    <ArticleBodyWithCtas body={post.body} components={components} />
                   </div>
                   {/* Codex responsive UI fix: keep the form boundary tight without editing the form component. */}
                   <div className="mt-[clamp(1rem,2vw,1.5rem)]">
