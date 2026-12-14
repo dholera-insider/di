@@ -5,6 +5,11 @@ import eventFour from "@/app/assets/event/event 4.webp";
 import eventSix from "@/app/assets/event/event 6.webp";
 import eventSeven from "@/app/assets/event/event 7.webp";
 import eventEight from "@/app/assets/event/event 8.webp";
+import investorsDayOne from "@/app/assets/event/dholera-investors-day/img1.webp";
+import investorsDayTwo from "@/app/assets/event/dholera-investors-day/img2.webp";
+import investorsDayThree from "@/app/assets/event/dholera-investors-day/img3.webp";
+import investorsDayFour from "@/app/assets/event/dholera-investors-day/img4.webp";
+import investorsDayFive from "@/app/assets/event/dholera-investors-day/img5.webp";
 
 // Use a different discussion photo for the hero without changing the gallery.
 // The posed investor portraits (event 5 and event 9) remain excluded.
@@ -93,7 +98,27 @@ export const virtualAttendanceSteps = [
   },
 ];
 
+const investorsDayGallery = [
+  { image: investorsDayTwo, alt: "A Dholera presentation to attendees at Investors Day in Gurugram" },
+  { image: investorsDayOne, alt: "Attendees discussing Dholera with the team around a meeting table" },
+  { image: investorsDayThree, alt: "Attendees and the Dholera team posing for a photo at Investors Day" },
+  { image: investorsDayFour, alt: "Attendees reviewing a project map and documents at Investors Day" },
+  { image: investorsDayFive, alt: "A one on one Dholera consultation during Investors Day in Gurugram" },
+];
+
 export const pastEvents = [
+  {
+    id: "gurugram-december-2026",
+    title: "Dholera Investers day",
+    city: "Gurugram",
+    image: investorsDayTwo,
+    gallery: investorsDayGallery,
+    date: "12–13 December 2026",
+    dateTime: "2026-12-12",
+    location: "Sector 48, Gurugram",
+    description:
+      "Dholera Investers day took place on 12–13 December 2026 in Sector 48, Gurugram.",
+  },
   {
     id: "gurgaon-november-2026",
     title: "Dholera Event in Gurgaon",

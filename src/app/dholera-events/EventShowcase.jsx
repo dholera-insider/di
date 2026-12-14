@@ -9,7 +9,6 @@ import {
   CalendarDays,
   Images,
   MapPin,
-  Play,
   X,
 } from "lucide-react";
 import { eventGallery, pastEvents } from "./event-data";
@@ -23,6 +22,7 @@ export default function EventShowcase({ heading }) {
   const [canGoForward, setCanGoForward] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [activePhoto, setActivePhoto] = useState(0);
+  const activeGallery = selectedEvent?.gallery ?? eventGallery;
 
   const updateControls = useCallback(() => {
     const element = track.current;
@@ -64,27 +64,28 @@ export default function EventShowcase({ heading }) {
   }
 
   function openEvent(event) {
-    const photoIndex = eventGallery.findIndex(({ image }) => image.src === event.image.src);
+    const photos = event.gallery ?? eventGallery;
+    const photoIndex = photos.findIndex(({ image }) => image.src === event.image.src);
     setActivePhoto(Math.max(0, photoIndex));
     setSelectedEvent(event);
   }
 
   function changePhoto(direction) {
-    setActivePhoto((index) => (index + direction + eventGallery.length) % eventGallery.length);
+    setActivePhoto((index) => (index + direction + activeGallery.length) % activeGallery.length);
   }
 
   return (
     <>
       <div className="mb-6 flex items-center gap-4 sm:mb-7">
         {heading}
-        <div className="flex shrink-0 gap-2 lg:hidden" aria-label="Browse past events">
+        <div className="flex shrink-0 gap-2 lg:order-last" aria-label="Browse past events">
           <button type="button" onClick={() => scrollEvents(-1)} disabled={!canGoBack} aria-label="Previous events" aria-controls="event-cards" className={controlClass}><ArrowLeft aria-hidden="true" className="h-4 w-4" /></button>
           <button type="button" onClick={() => scrollEvents(1)} disabled={!canGoForward} aria-label="Next events" aria-controls="event-cards" className={controlClass}><ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
         </div>
         <span className="hidden text-xs font-medium text-[#6C7484] lg:block">Conversations that bring us together</span>
       </div>
 
-      <div id="event-cards" ref={track} onScroll={updateControls} role="region" aria-label="Past investor meetups" tabIndex={0} className="-m-2 flex snap-x snap-mandatory gap-5 overflow-x-auto p-2 pb-4 [scrollbar-width:none] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#051A3A] sm:gap-6 lg:overflow-x-visible [&::-webkit-scrollbar]:hidden">
+      <div id="event-cards" ref={track} onScroll={updateControls} role="region" aria-label="Past investor meetups" tabIndex={0} className="-m-2 flex snap-x snap-mandatory gap-5 overflow-x-auto p-2 pb-4 [scrollbar-width:none] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#051A3A] sm:gap-6 [&::-webkit-scrollbar]:hidden">
         {pastEvents.map((event) => (
           <article key={event.id} className="group flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#051A3A]/15 bg-[#FDFCFA] shadow-[0_5px_18px_rgba(5,26,58,0.025)] transition-[border-color,box-shadow] hover:border-[#E3AE25]/60 hover:shadow-[0_10px_28px_rgba(5,26,58,0.07)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
             <button type="button" onClick={() => openEvent(event)} aria-haspopup="dialog" aria-label={`View ${event.title}, ${event.date}`} className="flex h-full w-full flex-col text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#051A3A]">
@@ -111,14 +112,14 @@ export default function EventShowcase({ heading }) {
               <button type="button" onClick={() => dialog.current.close()} aria-label="Close event details" className={controlClass}><X aria-hidden="true" className="h-4 w-4" /></button>
             </div>
             <div className="relative aspect-[4/3] bg-[#051A3A] sm:aspect-[16/9]">
-              <Image src={eventGallery[activePhoto].image} alt={eventGallery[activePhoto].alt} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-contain" />
-              {eventGallery.length > 1 && (
+              <Image src={activeGallery[activePhoto].image} alt={activeGallery[activePhoto].alt} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-contain" />
+              {activeGallery.length > 1 && (
                 <>
                   <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between">
                     <button type="button" onClick={() => changePhoto(-1)} aria-label="Previous photo" className={controlClass}><ArrowLeft aria-hidden="true" className="h-4 w-4" /></button>
                     <button type="button" onClick={() => changePhoto(1)} aria-label="Next photo" className={controlClass}><ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
                   </div>
-                  <span role="status" aria-live="polite" aria-atomic="true" className="absolute bottom-3 right-4 rounded-full bg-[#051A3A]/85 px-3 py-1.5 text-xs font-semibold tabular-nums text-white">{activePhoto + 1} / {eventGallery.length}</span>
+                  <span role="status" aria-live="polite" aria-atomic="true" className="absolute bottom-3 right-4 rounded-full bg-[#051A3A]/85 px-3 py-1.5 text-xs font-semibold tabular-nums text-white">{activePhoto + 1} / {activeGallery.length}</span>
                 </>
               )}
             </div>
