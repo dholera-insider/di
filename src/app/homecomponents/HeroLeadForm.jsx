@@ -15,6 +15,7 @@ export default function HeroLeadForm() {
   const [lastSubmissionTime, setLastSubmissionTime] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
+  const [verificationRequested, setVerificationRequested] = useState(false);
   const recaptchaRef = useRef(null);
   const recaptchaWidgetId = useRef(null);
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
@@ -28,31 +29,52 @@ export default function HeroLeadForm() {
         parseInt(localStorage.getItem("lastSubmissionTime") || "0", 10),
       );
     }
+  }, []);
 
-    const loadRecaptcha = () => {
-      if (typeof window !== "undefined" && !window.grecaptcha) {
-        try {
-          const script = document.createElement("script");
-          script.src = "https://www.google.com/recaptcha/api.js";
-          script.async = true;
-          script.defer = true;
-          script.onload = () => setRecaptchaLoaded(true);
-          script.onerror = () => {
-            console.error("Failed to load reCAPTCHA script");
-            setRecaptchaLoaded(true);
-          };
-          document.head.appendChild(script);
-        } catch (err) {
-          console.error("reCAPTCHA script loading error:", err);
-          setRecaptchaLoaded(true);
-        }
-      } else if (window.grecaptcha) {
+  useEffect(() => {
+    if (!verificationRequested || !siteKey) return;
+
+    let timer;
+    let attempts = 0;
+    let cancelled = false;
+    let script;
+
+    const loadingFailed = () => {
+      window.clearTimeout(timer);
+      if (cancelled) return;
+      setRecaptchaLoaded(false);
+      setVerificationRequested(false);
+      setErrorMessage("Verification could not load. Please check your connection and try again.");
+    };
+    const checkReadiness = () => {
+      if (cancelled) return;
+      if (typeof window.grecaptcha?.render === "function") {
         setRecaptchaLoaded(true);
+      } else if (attempts++ < 150) {
+        timer = window.setTimeout(checkReadiness, 100);
+      } else {
+        loadingFailed();
       }
     };
 
-    loadRecaptcha();
-  }, []);
+    // Share the script with other forms; request verification only when used.
+    script = document.querySelector('script[src^="https://www.google.com/recaptcha/api.js"]');
+    if (!script && typeof window.grecaptcha?.render !== "function") {
+      script = document.createElement("script");
+      script.src = "https://www.google.com/recaptcha/api.js";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+    script?.addEventListener("error", loadingFailed);
+    checkReadiness();
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      script?.removeEventListener("error", loadingFailed);
+    };
+  }, [verificationRequested, siteKey]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -179,7 +201,8 @@ export default function HeroLeadForm() {
         setIsLoading(false);
       }
     } else {
-      setErrorMessage("reCAPTCHA not loaded. Please refresh and try again.");
+      setVerificationRequested(true);
+      setErrorMessage("Verification is loading. Please try again in a moment.");
       setIsLoading(false);
     }
   };
@@ -220,7 +243,11 @@ export default function HeroLeadForm() {
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          onFocusCapture={() => setVerificationRequested(true)}
+          className="space-y-4"
+        >
           {errorMessage && (
             <div className="rounded-lg border border-[#B42318] bg-[#B42318]/15 p-3 text-sm text-[#FDFCFA]">
               {errorMessage}
@@ -231,6 +258,7 @@ export default function HeroLeadForm() {
             <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6C7484]" />
             <input
               name="fullName"
+              aria-label="Full name"
               placeholder="Enter your full name"
               value={formData.fullName}
               onChange={handleChange}
@@ -248,6 +276,7 @@ export default function HeroLeadForm() {
             inputProps={{
               id: "hero-phone",
               name: "phone",
+              "aria-label": "Phone number",
               placeholder: "Enter phone number",
             }}
           />
@@ -259,7 +288,7 @@ export default function HeroLeadForm() {
           <button
             id="get-a-call-back-btn"
             type="submit"
-            disabled={isLoading || !recaptchaLoaded}
+            disabled={isLoading || (verificationRequested && !recaptchaLoaded && Boolean(siteKey))}
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F6C343] px-6 py-4 text-lg font-bold text-[#051A3A] shadow-lg transition-all hover:bg-[#FDFCFA] disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isLoading ? (
@@ -267,7 +296,7 @@ export default function HeroLeadForm() {
                 <span className="h-5 w-5 rounded-full border-2 border-[#051A3A]/30 border-t-[#051A3A] animate-spin"></span>
                 Verifying...
               </>
-            ) : recaptchaLoaded ? (
+            ) : !verificationRequested || recaptchaLoaded || !siteKey ? (
               "Get A Call Back"
             ) : (
               "Loading..."

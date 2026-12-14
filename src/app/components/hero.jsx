@@ -260,6 +260,7 @@ const Hero = () => {
   const videoRef = useRef(null);
   const [posterReady, setPosterReady] = useState(false);
   const [showDesktopForm, setShowDesktopForm] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
@@ -272,25 +273,65 @@ const Hero = () => {
   }, [posterReady]);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    let cancelled = false;
+    if (!posterReady) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      navigator.connection?.saveData
+    ) return;
 
-    // Set the media properties before requesting inline autoplay on mobile.
-    video.muted = true;
-    video.defaultMuted = true;
-    const playback = video.play();
-    playback?.then(() => {
-      if (!cancelled) setVideoReady(true);
-    }).catch(() => {
-      // The poster remains visible if the browser cannot start playback.
-    });
+    let idleId;
+    let timeoutId;
+    const loadVideo = () => setShouldLoadVideo(true);
+    const scheduleVideo = () => {
+      if ("requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(loadVideo);
+      } else {
+        timeoutId = window.setTimeout(loadVideo, 0);
+      }
+    };
+
+    // Paint the poster and finish critical requests before fetching the video.
+    if (document.readyState === "complete") scheduleVideo();
+    else window.addEventListener("load", scheduleVideo, { once: true });
 
     return () => {
-      cancelled = true;
+      window.removeEventListener("load", scheduleVideo);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, [posterReady]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    let inView = true;
+    const updatePlayback = () => {
+      if (inView && !document.hidden) {
+        video.play()?.catch(() => {
+          // Keep the poster visible if autoplay is unavailable.
+        });
+      } else {
+        video.pause();
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", updatePlayback);
+    updatePlayback();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
       video.pause();
     };
-  }, []);
+  }, [shouldLoadVideo]);
 
   return (
     <section
@@ -340,22 +381,24 @@ const Hero = () => {
         />
 
         {/* Background Video */}
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          onPlaying={() => setVideoReady(true)}
-          onError={() => setVideoReady(false)}
-          aria-hidden="true"
-          tabIndex={-1}
-          style={{ opacity: videoReady ? 1 : 0 }}
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-        >
-          <source src="/video/video2.mp4" type="video/mp4" />
-        </video>
+        {shouldLoadVideo && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            onPlaying={() => setVideoReady(true)}
+            onError={() => setVideoReady(false)}
+            aria-hidden="true"
+            tabIndex={-1}
+            style={{ opacity: videoReady ? 1 : 0 }}
+            className="absolute inset-0 z-0 h-full w-full object-cover"
+          >
+            <source src="/video/home-hero.mp4" type="video/mp4" />
+          </video>
+        )}
       </div>
 
       {/* Dark Overlay */}

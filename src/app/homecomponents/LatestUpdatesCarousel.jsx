@@ -178,6 +178,7 @@ export default function LatestUpdatesCarousel({ updates }) {
                       className="inline-flex min-h-11 shrink-0 items-center rounded-sm text-sm font-semibold text-[#051A3A] underline decoration-[#F6C343] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#051A3A] focus-visible:ring-offset-2"
                     >
                       Read More
+                      <span className="sr-only"> about {update.title}</span>
                     </Link>
                   </div>
                 </div>

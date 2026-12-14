@@ -86,6 +86,26 @@ const testimonials = [
     const [isPaused, setIsPaused] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
     const [reducedMotion, setReducedMotion] = useState(false);
+    const [isInView, setIsInView] = useState(false);
+
+    useEffect(() => {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+
+      let intersects = false;
+      const updateVisibility = () => setIsInView(intersects && !document.hidden);
+      const observer = new IntersectionObserver(([entry]) => {
+        intersects = entry.isIntersecting;
+        updateVisibility();
+      });
+      observer.observe(viewport);
+      document.addEventListener("visibilitychange", updateVisibility);
+
+      return () => {
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", updateVisibility);
+      };
+    }, []);
 
     const updateActiveIndex = useCallback((index) => {
       const normalizedIndex =
@@ -440,6 +460,7 @@ const testimonials = [
     useEffect(() => {
       if (
         !isReady ||
+        !isInView ||
         reducedMotion ||
         isHovered ||
         isPaused ||
@@ -455,7 +476,7 @@ const testimonials = [
       return () => {
         window.clearTimeout(autoplayTimer);
       };
-    }, [activeIndex, isDragging, isHovered, isPaused, isReady, moveCarousel, reducedMotion]);
+    }, [activeIndex, isDragging, isHovered, isPaused, isReady, isInView, moveCarousel, reducedMotion]);
 
     useEffect(() => {
       return () => {

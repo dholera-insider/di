@@ -19,10 +19,11 @@ const ContactForm = dynamic(() => import("./Contactform"), {
 
 const Header = () => {
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const isInvestorPage = pathname?.startsWith("/investor/");
   const isBlogPage =
     pathname === "/dholera-sir-blogs" || pathname?.startsWith("/dholera-sir-blogs/");
-  const prefetchLinks = isInvestorPage || isBlogPage ? false : null;
+  const prefetchLinks = isHomePage || isInvestorPage || isBlogPage ? false : null;
   const [header, setHeader] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -257,11 +258,11 @@ const Header = () => {
                 width={100}
                 height={100}
                 className="relative z-10 h-full w-full object-contain drop-shadow-2xl lg:h-[100px] lg:w-[100px]"
-                priority={!isInvestorPage}
+                priority={!isInvestorPage && !isHomePage}
                 loading="eager"
                 quality={85}
                 placeholder="blur"
-                fetchPriority={isInvestorPage ? "auto" : "high"}
+                fetchPriority={isInvestorPage || isHomePage ? "auto" : "high"}
               />
 
 

@@ -112,6 +112,7 @@ export default function WhyDI() {
             <div className="mt-10 flex w-full justify-start">
               <Link
                 href="/about-us"
+                prefetch={false}
                 className="
       inline-flex
       min-h-12

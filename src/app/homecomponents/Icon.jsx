@@ -206,6 +206,7 @@ export default function NRISupport() {
                 <Link
                   key={country.name}
                   href={country.href}
+                  prefetch={false}
                   title={`Dholera investment guide for ${country.name} NRI investors`}
                   aria-label={`View Dholera investment opportunities for ${country.name} NRI investors`}
                   className="
