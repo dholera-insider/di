@@ -98,9 +98,9 @@ function PagePopup() {
         return;
       }
 
-      // Give the event popup its delay, and avoid opening over any modal.
+      // Avoid opening over any existing modal.
       const existingModal = document.querySelector(
-        '[data-event-popup-pending="true"], [role="dialog"], [aria-modal="true"]'
+        '[role="dialog"], [aria-modal="true"]'
       );
 
       if (existingModal) {
