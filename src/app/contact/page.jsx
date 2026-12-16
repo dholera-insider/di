@@ -5,7 +5,7 @@ import { ORGANIZATION_ID } from "@/lib/structured-data.mjs";
 export const metadata = {
   title: "Contact Dholera Insider | Dholera Investment for NRIs",
   description:
-    "Get in touch with Dholera Insider for expert guidance on Dholera investment for NRIs. Explore verified residential plots, project details, and remote buying support.",
+    "Contact Dholera Insider for NRI plot details, pricing, legal guidance and remote buying support. Call, WhatsApp or send an enquiry.",
   alternates: {
     canonical: "https://www.dholerainsider.com/contact",
   },

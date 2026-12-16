@@ -13,10 +13,10 @@ const UPDATES_PER_PAGE = 12;
 
 
 const PAGE_TITLE =
-  "Latest Dholera Smart City News 2026 | Updates on Projects & Growth";
+  "Dholera Smart City News & Project Updates";
 
 const PAGE_DESCRIPTION =
-  "Get the latest Dholera Smart City updates, including infrastructure news, expressway progress, airport developments, and industrial growth for investors and residents.";
+  "Latest Dholera news on semiconductor plants, airport, expressway, rail and data centres, and what these projects mean for NRI investors.";
 
 const PAGE_URL =
   "https://www.dholerainsider.com/dholera-sir-updates";

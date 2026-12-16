@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-15T11:51:01.494Z",
+  "originalMultipleHopUrls": 216,
+  "applicationVerifiedWithRealHttp": 216,
+  "codeOnlyAfterDeployment": 201,
+  "serverConfigurationRequired": 15,
+  "applicationFailures": 0,
+  "maximumApplicationHops": 1,
+  "localhostDestinations": 0,
+  "productionChanged": false
+}

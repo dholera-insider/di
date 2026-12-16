@@ -12,10 +12,10 @@ export const revalidate = 60;
 const BLOGS_PER_PAGE = 12;
 
 const PAGE_TITLE =
-  "Dholera Smart City Insights | Latest Updates and Investment Blogs";
+  "Dholera Blogs: NRI Plot Investment Guides";
 
 const PAGE_DESCRIPTION =
-  "Stay updated with the latest Dholera Smart City developments, market insights, and key growth trends. Ideal for investors and urban planning enthusiasts looking for future opportunities.";
+  "Dholera blogs for NRIs on plot prices, legal documents, remote buying, infrastructure, semiconductor projects and smart city growth.";
 
 const PAGE_URL =
   "https://www.dholerainsider.com/dholera-sir-blogs";

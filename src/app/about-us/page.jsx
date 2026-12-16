@@ -17,7 +17,7 @@ import WhyNRIsAbout from "./WhyNRIs";
 export const metadata = {
   title: "About Dholera Insider | Dholera Investment for NRIs",
   description:
-    "Dholera Insider helps NRIs invest in verified residential plots in Dholera Smart City with transparent guidance, legal clarity, and remote buying support.",
+    "Dholera Insider is the exclusive BookMyAssets channel partner for NRIs, offering verified plots, legal document checks and remote buying support.",
   keywords: [
     "Dholera Investment for NRIs",
     "Dholera plots for NRI",

@@ -5,7 +5,7 @@ import galleryBanner from "@/app/assets/dholera-insider-gallery-banner.webp";
 
 const SITE_URL = "https://www.dholerainsider.com";
 const PAGE_URL = `${SITE_URL}/gallery`;
-const PAGE_TITLE = "Dholera Smart City Project Gallery | Dholera Insider";
+const PAGE_TITLE = "Dholera Smart City Project Gallery";
 const PAGE_DESCRIPTION =
   "Explore Dholera Smart City photos of the airport, expressway, Tata semiconductor plant, solar parks and infrastructure projects with Dholera Insider.";
 

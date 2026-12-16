@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-15T11:22:53.032Z",
+  "uniqueUrls": 679,
+  "multipleHopUrls": 216,
+  "internallyLinkedMultipleHopUrls": 14,
+  "generatedVariantMultipleHopUrls": 202,
+  "multiHopReachingHttp200": 31,
+  "multiHopStoppedAtOffsiteDestination": 185,
+  "sitemapUrls": 130,
+  "directHttp200SitemapUrls": 130,
+  "internallyLinkedRedirectingUrls": 58,
+  "localhostDestinations": 406,
+  "maximumObservedHops": 4,
+  "hopDistribution": {
+    "0": 141,
+    "1": 322,
+    "2": 205,
+    "3": 9,
+    "4": 2
+  },
+  "requestErrors": 0,
+  "loops": 0,
+  "hopLimits": 0,
+  "skippedUrls": 0
+}

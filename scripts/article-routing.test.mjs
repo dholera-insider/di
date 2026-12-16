@@ -68,32 +68,30 @@ function compile(filename, mocks) {
 const middlewareModule = compile('src/middleware.js', { './lib/article-routes.mjs': routes });
 const request = pathname => new NextRequest(ARTICLE_ORIGIN + pathname);
 
-test('configuration redirects the original three project aliases and preserves other routes', async () => {
-  const slugs = ['tata-semiconductor-plant-in-dholera', 'dholera-international-airport-project-update-2025', 'ahmedabad-dholera-expressway-transforming-gujarat-connectivity'];
-  const responseFor = pathname => unstable_getResponseFromNextConfig({ url: ARTICLE_ORIGIN + pathname, nextConfig });
-  for (const slug of slugs) {
-    const response = await responseFor(`/dholera-sir-updates/${slug}`);
-    assert.equal(response.status, 308);
-    assert.equal(getRedirectUrl(response), `${ARTICLE_ORIGIN}/about-dholera-sir/${slug}`);
-  }
-  for (const pathname of [
-    '/', '/about-dholera-sir', '/dholera-sir-updates', '/dholera-sir-updates?page=2',
-    '/dholera-sir-updates/tata-electronics-dholera-equipment-investment',
-    '/dholera-sir-blogs', '/contact', '/gallery',
-    ...slugs.map(slug => `/about-dholera-sir/${slug}`),
-    ...slugs.map(slug => `/dholera-sir-updates/${slug}-different-article`),
+function routingEnvironment(context, projectId) {
+  const savedProject = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+  const savedDataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = projectId;
+  process.env.NEXT_PUBLIC_SANITY_DATASET = 'production';
+  context.after(() => {
+    if (savedProject === undefined) delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    else process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = savedProject;
+    if (savedDataset === undefined) delete process.env.NEXT_PUBLIC_SANITY_DATASET;
+    else process.env.NEXT_PUBLIC_SANITY_DATASET = savedDataset;
+  });
+}
+
+test('configuration leaves host, section and slash normalization to middleware', async () => {
+  assert.equal(nextConfig.skipTrailingSlashRedirect, true);
+  for (const url of [
+    ARTICLE_ORIGIN + '/', ARTICLE_ORIGIN + '/contact/',
+    ARTICLE_ORIGIN + '/blogs/tata-semiconductor-plant-in-dholera/',
+    ARTICLE_ORIGIN + '/dholera-sir-updates/tata-semiconductor-plant-in-dholera',
+    'http://dholerainsider.com/inside-dholera/abcd-building-dholera-sir/?ref=a%26b',
   ]) {
-    const response = await responseFor(pathname);
-    assert.equal(response.status, 200, pathname);
-    assert.equal(getRedirectUrl(response), null, pathname);
-  }
-  for (const [source, destination] of [
-    ['/blogs/example-article', '/dholera-sir-updates/example-article'],
-    ['/inside-dholera/example-article', '/about-dholera-sir/example-article'],
-  ]) {
-    const response = await responseFor(source);
-    assert.equal(response.status, 308);
-    assert.equal(getRedirectUrl(response), ARTICLE_ORIGIN + destination);
+    const response = await unstable_getResponseFromNextConfig({ url, nextConfig });
+    assert.equal(response.status, 200, url);
+    assert.equal(getRedirectUrl(response), null, url);
   }
 });
 
@@ -124,13 +122,114 @@ test('missing, foreign-site and unsupported records cannot become article URLs',
   assert.equal(getArticleUrl(post), ARTICLE_ORIGIN + '/dholera-sir-blogs/dholera-SIR-example');
 });
 
-test('middleware only matches the three article detail routes', () => {
-  for (const pathname of ['/', '/contact', '/gallery', '/studio/example', '/api/contact', '/_next/example', '/about-dholera-sir', '/dholera-sir-blogs?page=2', '/dholera-sir-updates/example/nested']) {
-    assert.equal(unstable_doesMiddlewareMatch({ config: middlewareModule.config, nextConfig: {}, url: ARTICLE_ORIGIN + pathname }), false, pathname);
+test('middleware covers legacy routes and other URLs for combined host and slash normalization', () => {
+  for (const pathname of ['/', '/contact', '/gallery/', '/studio/example', '/api/contact', '/_next/example', '/about-dholera-sir', '/dholera-sir-blogs?page=2', '/dholera-sir-updates/example/nested', '/blogs/example/', '/inside-dholera/example', ...ARTICLE_SECTIONS.map(section => '/' + section + '/example')]) {
+    assert.equal(unstable_doesMiddlewareMatch({ config: middlewareModule.config, nextConfig, url: ARTICLE_ORIGIN + pathname }), true, pathname);
   }
-  for (const section of ARTICLE_SECTIONS) {
-    assert.equal(unstable_doesMiddlewareMatch({ config: middlewareModule.config, nextConfig: {}, url: ARTICLE_ORIGIN + '/' + section + '/example' }), true);
+});
+
+test('legacy and alternate article paths combine host, protocol and slash changes, even behind localhost', async context => {
+  routingEnvironment(context, 'combinedredirecttest');
+  const { middleware } = compile('src/middleware.js', { './lib/article-routes.mjs': routes });
+  const fetched = context.mock.method(globalThis, 'fetch', async input => {
+    const slug = JSON.parse(new URL(input).searchParams.get('$slug'));
+    return Response.json({ result: { slug, site: 'dholera-insider', categories: ['Blog'] } });
+  });
+  const search = '?utm_source=seo&ref=a%26b&tag=one&tag=two&empty=';
+  for (const slug of ['dholera-land-investment-for-nris', ...megaProjects.map(project => project.href.split('/').pop())]) {
+    const owner = getArticlePath({ slug, categories: ['Blog'] });
+    for (const prefix of ['blogs', 'inside-dholera', ...ARTICLE_SECTIONS]) {
+      for (const origin of [ARTICLE_ORIGIN, 'http://dholerainsider.com', 'https://dholerainsider.com', 'http://localhost:3000', 'http://127.0.0.1:3000']) {
+        const source = new NextRequest(`${origin}/${prefix}/${slug}/${search}`, {
+          headers: { 'x-forwarded-host': 'dholerainsider.com', 'x-forwarded-proto': 'http' },
+        });
+        const response = await middleware(source);
+        assert.equal(response.status, 308, source.url);
+        assert.equal(response.headers.get('location'), ARTICLE_ORIGIN + owner + search, source.url);
+        const next = await middleware(new NextRequest(response.headers.get('location')));
+        assert.equal(next.status, 200, source.url);
+        assert.equal(next.headers.get('location'), null);
+      }
+    }
   }
+  assert.equal(fetched.mock.callCount(), megaProjects.length + 1);
+});
+
+test('ordinary URLs and legacy indexes normalize without contacting the CMS or redirecting local development to production', async context => {
+  const { middleware } = compile('src/middleware.js', { './lib/article-routes.mjs': routes });
+  const fetched = context.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected CMS lookup'); });
+  for (const [source, destination] of [
+    ['http://dholerainsider.com/contact/?ref=a%26b', ARTICLE_ORIGIN + '/contact?ref=a%26b'],
+    ['https://dholerainsider.com/gallery/', ARTICLE_ORIGIN + '/gallery'],
+    [ARTICLE_ORIGIN + '/blogs/?page=2', ARTICLE_ORIGIN + '/dholera-sir-updates?page=2'],
+    ['http://dholerainsider.com/inside-dholera/', ARTICLE_ORIGIN + '/about-dholera-sir'],
+    ['http://localhost:3000/contact/', 'http://localhost:3000/contact'],
+    ['https://preview.example.com/gallery/', 'https://preview.example.com/gallery'],
+  ]) {
+    const response = await middleware(new NextRequest(source));
+    assert.equal(response.status, 308, source);
+    assert.equal(response.headers.get('location'), destination, source);
+  }
+  for (const pathname of ['/', '/contact', '/api/submit', '/studio/example', '/_next/static/example.js', '/pdf/Legal%20Verification%20Estates.pdf']) {
+    const response = await middleware(request(pathname));
+    assert.equal(response.status, 200, pathname);
+    assert.equal(response.headers.get('location'), null, pathname);
+  }
+  const proxied = new NextRequest('http://localhost:3000/contact/', {
+    headers: { host: 'localhost:3000', 'x-forwarded-host': 'www.dholerainsider.com', 'x-forwarded-proto': 'https' },
+  });
+  assert.equal((await middleware(proxied)).headers.get('location'), ARTICLE_ORIGIN + '/contact');
+  const canonical = new NextRequest('http://localhost:3000/contact', {
+    headers: { 'x-forwarded-host': 'www.dholerainsider.com', 'x-forwarded-proto': 'https' },
+  });
+  assert.equal((await middleware(canonical)).status, 200, 'TLS termination must not cause an HTTPS redirect loop');
+  assert.equal(fetched.mock.callCount(), 0);
+});
+
+test('all 216 audited multiple-hop inputs now resolve in one application redirect', async context => {
+  routingEnvironment(context, 'auditreplaytest');
+  const { middleware } = compile('src/middleware.js', { './lib/article-routes.mjs': routes });
+  const audit = JSON.parse(readFileSync(new URL('../docs/redirect-audit/latest/evidence.json', import.meta.url), 'utf8'));
+  const inputs = [...new Map([...audit.crawled, ...audit.probes].map(entry => [entry.url, entry])).values()];
+  const owners = new Map();
+  const directPages = new Set(audit.crawled.filter(entry => entry.result.outcome === 'ok' && entry.result.hops === 0).map(entry => entry.url));
+  for (const href of directPages) {
+    const match = new URL(href).pathname.match(/^\/(about-dholera-sir|dholera-sir-updates|dholera-sir-blogs)\/([^/]+)$/);
+    if (match) owners.set(decodeURIComponent(match[2]), { slug: decodeURIComponent(match[2]), categories: [{ 'about-dholera-sir': 'project-Info', 'dholera-sir-updates': 'Updates', 'dholera-sir-blogs': 'Blog' }[match[1]]], site: 'dholera-insider' });
+  }
+  context.mock.method(globalThis, 'fetch', async input => {
+    const slug = JSON.parse(new URL(input).searchParams.get('$slug'));
+    return Response.json({ result: owners.get(slug) || null });
+  });
+  const chains = inputs.filter(entry => entry.result.hops >= 2);
+  assert.equal(chains.length, 216, 'this regression snapshot must cover every originally reported chain');
+  let checked = 0;
+  for (const entry of inputs.filter(entry => entry.result.outcome === 'ok' || new URL(entry.result.finalUrl).hostname === 'localhost')) {
+    const expected = new URL(entry.result.finalUrl);
+    if (expected.hostname === 'localhost') {
+      expected.protocol = 'https:';
+      expected.host = new URL(ARTICLE_ORIGIN).host;
+      expected.port = '';
+    }
+    const beforeMiddleware = await unstable_getResponseFromNextConfig({ url: entry.url, nextConfig });
+    assert.equal(beforeMiddleware.headers.get('location'), null, entry.url);
+    const response = await middleware(new NextRequest(entry.url));
+    if (entry.result.hops === 0) {
+      assert.equal(response.status, 200, entry.url);
+      assert.equal(response.headers.get('location'), null, entry.url);
+    } else {
+      assert.equal(response.status, 308, entry.url);
+      assert.equal(response.headers.get('location'), expected.href, entry.url);
+      const destination = new URL(expected);
+      destination.search = '';
+      assert.ok(directPages.has(destination.href), `${entry.url}: destination was not a verified public page`);
+      const next = await middleware(new NextRequest(expected));
+      assert.equal(next.status, 200, entry.url);
+      assert.equal(next.headers.get('location'), null, entry.url);
+    }
+    checked++;
+  }
+  context.diagnostic(`Replayed ${checked} previously valid or localhost-bound inputs, including all ${chains.length} multiple-hop URLs. CMS responses used the audited canonical-page snapshot; this is not a live deployment check.`);
 });
 
 test(`all ${articles.length} published fixture articles have one allowed section and redirect from the other two`, async context => {

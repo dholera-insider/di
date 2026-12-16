@@ -2,9 +2,9 @@ import JsonLd from "@/app/components/JsonLd";
 import HomePage from "./pages/home";
 import { homePageSchema } from "./schemaMarkup";
 
-const title = "Dholera Investment for NRI | Verified Residential Plots";
+const title = "Dholera Investment for NRIs | Dholera Insider";
 const description =
-  "Dholera Insider helps NRIs explore verified residential plots in Dholera Smart City with transparent information, legal clarity, and a smooth remote buying experience.";
+  "Dholera Insider helps NRIs investors explore verified residential plots in Dholera Smart City with transparent, legal clarity, and a smooth remote buying experience";
 const url = "https://www.dholerainsider.com/";
 
 export const metadata = {

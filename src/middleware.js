@@ -1,5 +1,21 @@
 import { NextResponse } from "next/server";
-import { getArticlePath } from "./lib/article-routes.mjs";
+import { ARTICLE_ORIGIN, getArticlePath } from "./lib/article-routes.mjs";
+
+const publicHost = new URL(ARTICLE_ORIGIN).hostname;
+const publicHosts = new Set([publicHost, publicHost.replace(/^www\./, "")]);
+const legacyIndexes = {
+  "/blogs": "/dholera-sir-updates",
+  "/inside-dholera": "/about-dholera-sir",
+};
+
+function redirectTo(request, pathname, origin = ARTICLE_ORIGIN) {
+  const destination = new URL(origin);
+  destination.pathname = pathname;
+  destination.search = request.nextUrl.search;
+  const response = NextResponse.redirect(destination, 308);
+  response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  return response;
+}
 
 const ARTICLE_QUERY = `*[
   _type == "post" &&
@@ -49,10 +65,27 @@ function lookupArticlePath(projectId, dataset, slug) {
 }
 
 export async function middleware(request) {
-  const match = request.nextUrl.pathname.match(
-    /^\/(about-dholera-sir|dholera-sir-blogs|dholera-sir-updates)\/([^/]+)\/?$/,
+  // The reverse proxy must overwrite these headers with the original host and
+  // scheme. Never construct article redirects from its internal localhost URL.
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || request.nextUrl.host)
+    .split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+  const protocol = (request.headers.get("x-forwarded-proto") || request.nextUrl.protocol)
+    .split(",")[0].trim().toLowerCase().replace(/:$/, "");
+  const isPublicHost = publicHosts.has(host);
+  const needsOriginRedirect = isPublicHost && (host !== publicHost || protocol !== "https");
+  const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  const match = pathname.match(
+    /^\/(blogs|inside-dholera|about-dholera-sir|dholera-sir-blogs|dholera-sir-updates)\/([^/]+)$/,
   );
-  if (!match) return NextResponse.next();
+  if (!match) {
+    const index = legacyIndexes[pathname];
+    if (index) return redirectTo(request, index);
+    if (needsOriginRedirect || pathname !== request.nextUrl.pathname) {
+      // Keep local development and preview hosts local for ordinary pages.
+      return redirectTo(request, pathname, isPublicHost ? ARTICLE_ORIGIN : request.nextUrl.origin);
+    }
+    return NextResponse.next();
+  }
 
   let slug;
   try {
@@ -65,18 +98,14 @@ export async function middleware(request) {
   const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
   try {
     if (!projectId || !dataset) throw new Error("Missing Sanity public configuration");
-    const pathname = await lookupArticlePath(projectId, dataset, slug);
-    if (!pathname) return new NextResponse("Page not found", { status: 404 });
+    const articlePath = await lookupArticlePath(projectId, dataset, slug);
+    if (!articlePath) return new NextResponse("Page not found", { status: 404 });
 
-    if (request.nextUrl.pathname !== pathname) {
-      const destination = request.nextUrl.clone();
-      destination.pathname = pathname;
-      const redirect = NextResponse.redirect(destination, 308);
-      redirect.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
-      return redirect;
+    if (request.nextUrl.pathname !== articlePath || needsOriginRedirect) {
+      return redirectTo(request, articlePath);
     }
     const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-di-article-path", pathname);
+    requestHeaders.set("x-di-article-path", articlePath);
     return NextResponse.next({ request: { headers: requestHeaders } });
   } catch (error) {
     // A temporary CMS outage must not turn alternate URLs into indexable copies.
@@ -89,9 +118,7 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: [
-    "/about-dholera-sir/:slug",
-    "/dholera-sir-blogs/:slug",
-    "/dholera-sir-updates/:slug",
-  ],
+  // Host/scheme/slash normalization applies everywhere. Only article-detail
+  // paths above perform a CMS lookup; all other canonical requests pass through.
+  matcher: ["/:path*"],
 };

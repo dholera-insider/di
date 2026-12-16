@@ -37,7 +37,7 @@ const topicIcons = [Building2, ChartNoAxesCombined, Globe, FileCheck2, MapPinned
 export const metadata = {
   title: "Dholera Investor Event for NRIs | Dholera Insider",
   description:
-    "Join the Dholera Investor Event from abroad to explore Smart City development, investment opportunities and expert guidance. Register or book a virtual consultation.",
+    "Join the Dholera Investor Event online or in Gurgaon to explore Smart City growth, plot options and legal checks with experts. Register now.",
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
   openGraph: {
