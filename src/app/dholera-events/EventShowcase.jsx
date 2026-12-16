@@ -78,7 +78,7 @@ export default function EventShowcase({ heading }) {
     <>
       <div className="mb-6 flex items-center gap-4 sm:mb-7">
         {heading}
-        <div className="flex shrink-0 gap-2 lg:order-last" aria-label="Browse past events">
+        <div role="group" aria-label="Browse past events" className="flex shrink-0 gap-2 lg:order-last">
           <button type="button" onClick={() => scrollEvents(-1)} disabled={!canGoBack} aria-label="Previous events" aria-controls="event-cards" className={controlClass}><ArrowLeft aria-hidden="true" className="h-4 w-4" /></button>
           <button type="button" onClick={() => scrollEvents(1)} disabled={!canGoForward} aria-label="Next events" aria-controls="event-cards" className={controlClass}><ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
         </div>
@@ -87,8 +87,7 @@ export default function EventShowcase({ heading }) {
 
       <div id="event-cards" ref={track} onScroll={updateControls} role="region" aria-label="Past investor meetups" tabIndex={0} className="-m-2 flex snap-x snap-mandatory gap-5 overflow-x-auto p-2 pb-4 [scrollbar-width:none] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#051A3A] sm:gap-6 [&::-webkit-scrollbar]:hidden">
         {pastEvents.map((event) => (
-          <article key={event.id} className="group flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#051A3A]/15 bg-[#FDFCFA] shadow-[0_5px_18px_rgba(5,26,58,0.025)] transition-[border-color,box-shadow] hover:border-[#E3AE25]/60 hover:shadow-[0_10px_28px_rgba(5,26,58,0.07)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
-            <button type="button" onClick={() => openEvent(event)} aria-haspopup="dialog" aria-label={`View ${event.title}, ${event.date}`} className="flex h-full w-full flex-col text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#051A3A]">
+          <article key={event.id} className="group relative flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#051A3A]/15 bg-[#FDFCFA] shadow-[0_5px_18px_rgba(5,26,58,0.025)] transition-[border-color,box-shadow] hover:border-[#E3AE25]/60 hover:shadow-[0_10px_28px_rgba(5,26,58,0.07)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
               <div className="relative aspect-[1.85] w-full overflow-hidden bg-[#FAF8F3]">
                 <Image src={event.image} alt={`Investor discussion at ${event.title}`} fill placeholder="blur" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 95vw" className="object-cover object-[center_58%] transition-transform duration-500 motion-safe:group-hover:scale-[1.04]" />
                 <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#FDFCFA]/90 text-[#051A3A] shadow-sm transition-colors group-hover:bg-[#F6C343]"><ArrowUpRight aria-hidden="true" className="h-4 w-4" /></span>
@@ -99,7 +98,7 @@ export default function EventShowcase({ heading }) {
                 <p className="mb-4 mt-2.5 flex items-start gap-2 text-xs leading-[1.7] text-[#6C7484]"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#051A3A]/65" />{event.location}</p>
                 <span className="mt-auto flex items-center justify-between border-t border-[#051A3A]/10 pt-3 text-xs font-bold">Explore the event <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-1" /></span>
               </div>
-            </button>
+              <button type="button" onClick={() => openEvent(event)} aria-haspopup="dialog" aria-label={`View ${event.title}, ${event.date}`} className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#051A3A]" />
           </article>
         ))}
       </div>

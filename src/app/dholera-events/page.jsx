@@ -145,7 +145,13 @@ export default function DholeraEventsPage() {
           <dl className="mt-6 grid gap-6 border-y border-[#051A3A]/10 py-6 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6C7484]"><CalendarDays aria-hidden="true" className="h-4 w-4" />Date</dt>
-              <dd className="mt-2 text-sm font-semibold"><time dateTime={upcomingEvent.dateTime}>{upcomingEvent.date}</time></dd>
+              <dd className="mt-2 text-sm font-semibold">
+                {upcomingEvent.dateTime ? (
+                  <time dateTime={upcomingEvent.dateTime}>{upcomingEvent.date}</time>
+                ) : (
+                  upcomingEvent.date
+                )}
+              </dd>
             </div>
             <div>
               <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6C7484]"><Clock3 aria-hidden="true" className="h-4 w-4" />Time</dt>

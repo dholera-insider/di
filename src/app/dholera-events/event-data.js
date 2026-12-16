@@ -29,7 +29,7 @@ export const eventBackgroundImage = eventEight;
 export const upcomingEvent = {
   title: "DholeraNowOrNever",
   date: "To Be Announced",
-  dateTime: "To Be Confirmed",
+  dateTime: null,
   day: "12",
   month: "December",
   year: "2026",
