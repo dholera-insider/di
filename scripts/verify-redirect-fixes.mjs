@@ -8,8 +8,8 @@ import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const output = resolve(process.argv[2] || 'docs/redirect-audit/resolution');
-const audit = JSON.parse(await readFile('docs/redirect-audit/latest/evidence.json', 'utf8'));
+const output = resolve(process.argv[2] || '.next/redirect-audit/resolution');
+const audit = JSON.parse(await readFile(new URL('./fixtures/redirect-baseline.json', import.meta.url), 'utf8'));
 const origin = new URL(audit.origin);
 const hosts = new Set([origin.hostname, origin.hostname.replace(/^www\./, '')]);
 const entries = [...new Map([...audit.crawled, ...audit.probes].map(entry => [entry.url, entry])).values()]

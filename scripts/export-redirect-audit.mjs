@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const input = process.argv[2] || '.next/redirect-audit/refreshed.json';
-const output = resolve(process.argv[3] || 'docs/redirect-audit/latest');
+const output = resolve(process.argv[3] || '.next/redirect-audit/latest');
 const audit = JSON.parse(await readFile(input, 'utf8'));
 const records = new Map();
 

@@ -3,7 +3,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const baseline = process.argv[2] || 'docs/redirect-audit/latest/evidence.json';
+const baseline = process.argv[2] || 'scripts/fixtures/redirect-baseline.json';
 const output = process.argv[3] || '.next/redirect-audit/baseline-check.json';
 const audit = JSON.parse(await readFile(baseline, 'utf8'));
 const origin = new URL(audit.origin);

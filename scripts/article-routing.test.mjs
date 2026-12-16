@@ -228,7 +228,7 @@ test('unrelated capitalized CMS slugs retain their spelling', async context => {
 test('all 216 audited multiple-hop inputs now resolve in one application redirect', async context => {
   routingEnvironment(context, 'auditreplaytest');
   const { middleware } = compile('src/middleware.js', { './lib/article-routes.mjs': routes });
-  const audit = JSON.parse(readFileSync(new URL('../docs/redirect-audit/latest/evidence.json', import.meta.url), 'utf8'));
+  const audit = JSON.parse(readFileSync(new URL('./fixtures/redirect-baseline.json', import.meta.url), 'utf8'));
   const inputs = [...new Map([...audit.crawled, ...audit.probes].map(entry => [entry.url, entry])).values()];
   const owners = new Map();
   const directPages = new Set(audit.crawled.filter(entry => entry.result.outcome === 'ok' && entry.result.hops === 0).map(entry => entry.url));

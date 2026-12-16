@@ -4,9 +4,9 @@ import HongKongInvestorPage from "./HongKongInvestorPage";
 import { hongKongFaqs } from "./data";
 import { createInvestorMetadata } from "../seo";
 
-const PAGE_TITLE = " Dholera Investment from Hong Kong | Plots for Hong Kong NRIs | Dholera Insider";
+const PAGE_TITLE = "Invest in Dholera from Hong Kong with Dholera Insider";
 const PAGE_DESCRIPTION =
-  "Explore Dholera investment from Hong Kong with residential plots, clear project information and dedicated NRI support from Dholera Insider";
+  "Explore Dholera plots for Hong Kong NRIs. Get residential project details, documentation support and remote property buying assistance with Dholera Insider.";
 
 export const metadata = createInvestorMetadata({
   path: "/investor/hong-kong",
