@@ -186,6 +186,45 @@ test('ordinary URLs and legacy indexes normalize without contacting the CMS or r
   assert.equal(fetched.mock.callCount(), 0);
 });
 
+test('known capitalized article typo redirects straight to the published slug on either host', async context => {
+  routingEnvironment(context, 'slugaliastest');
+  const { middleware } = compile('src/middleware.js', { './lib/article-routes.mjs': routes });
+  const slug = 'dholera-sir-plot-price-evolution';
+  const fetched = context.mock.method(globalThis, 'fetch', async input => {
+    assert.equal(JSON.parse(new URL(input).searchParams.get('$slug')), slug);
+    return Response.json({ result: { slug, site: 'dholera-insider', categories: ['Blog'] } });
+  });
+  const search = '?utm_source=article&ref=a%26b&tag=one&tag=two';
+  const destination = ARTICLE_ORIGIN + '/dholera-sir-blogs/' + slug + search;
+  for (const origin of [ARTICLE_ORIGIN, 'https://dholerainsider.com', 'http://dholerainsider.com', 'http://localhost:3000']) {
+    for (const prefix of ['blogs', 'inside-dholera', ...ARTICLE_SECTIONS]) {
+      for (const ending of ['', '/']) {
+        const source = `${origin}/${prefix}/dholera-SIR-plot-price-evolution${ending}${search}`;
+        const response = await middleware(new NextRequest(source));
+        assert.equal(response.status, 308, source);
+        assert.equal(response.headers.get('location'), destination, source);
+        const final = await middleware(new NextRequest(destination));
+        assert.equal(final.status, 200);
+        assert.equal(final.headers.get('location'), null);
+      }
+    }
+  }
+  assert.equal(fetched.mock.callCount(), 1, 'the typo and canonical slug share the same routing lookup');
+});
+
+test('unrelated capitalized CMS slugs retain their spelling', async context => {
+  routingEnvironment(context, 'casesensitivetest');
+  const { middleware } = compile('src/middleware.js', { './lib/article-routes.mjs': routes });
+  const slug = 'dholera-SIR-example';
+  context.mock.method(globalThis, 'fetch', async input => {
+    assert.equal(JSON.parse(new URL(input).searchParams.get('$slug')), slug);
+    return Response.json({ result: { slug, site: 'dholera-insider', categories: ['Blog'] } });
+  });
+  const response = await middleware(request('/dholera-sir-blogs/' + slug));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('location'), null);
+});
+
 test('all 216 audited multiple-hop inputs now resolve in one application redirect', async context => {
   routingEnvironment(context, 'auditreplaytest');
   const { middleware } = compile('src/middleware.js', { './lib/article-routes.mjs': routes });

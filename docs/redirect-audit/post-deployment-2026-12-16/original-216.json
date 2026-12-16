@@ -1,0 +1,4192 @@
+{
+  "checkedAt": "2026-12-16T05:21:15.713Z",
+  "baseline": "docs/redirect-audit/latest/evidence.json",
+  "summary": {
+    "total": 216,
+    "passed": 201,
+    "failed": 15,
+    "multipleHopUrls": 15,
+    "localhostDestinations": 0
+  },
+  "results": [
+    {
+      "url": "https://dholerainsider.com/dholera-sir-blogs/dholera-sea-port-connectivity-growth",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-blogs/dholera-sea-port-connectivity-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-updates/dholera-solar-manufacturing-is-expanding-inox-renew",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates/dholera-solar-manufacturing-is-expanding-inox-renew",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-blogs/how-connectivity-is-shaping-dholera-growth",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-blogs/how-connectivity-is-shaping-dholera-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-updates/renewable-energy-solar-park-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates/renewable-energy-solar-park-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/contact",
+      "expectedDestination": "https://www.dholerainsider.com/contact",
+      "observedDestination": "https://www.dholerainsider.com/contact",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/contact",
+          "status": 301,
+          "location": "https://dholerainsider.com/contact"
+        },
+        {
+          "url": "https://dholerainsider.com/contact",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/contact"
+        },
+        {
+          "url": "https://www.dholerainsider.com/contact",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-updates/dholera-international-airport-project-update-2025",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates/dholera-international-airport-project-update-2025",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/blogs/dholera-smart-city-development-progress-2025-2040",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/blogs/dholera-smart-city-development-progress-2025-2040",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/blogs/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/blogs/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/blogs/dholera-monorail-route-development-2025",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/blogs/dholera-monorail-route-development-2025",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-updates/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-updates/abcd-building-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates/abcd-building-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/blogs/dholera-international-airport-latest-update",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/blogs/dholera-international-airport-latest-update",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-updates/what-makes-dholera-sir-smartest-investment-in-india",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates/what-makes-dholera-sir-smartest-investment-in-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/dholera-sir-updates/tata-semiconductor-plant-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates/tata-semiconductor-plant-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-sir-planned-growth-vs-metro-cities",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-sir-planned-growth-vs-metro-cities",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-planned-growth-vs-metro-cities",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-planned-growth-vs-metro-cities",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-planned-growth-vs-metro-cities",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/7-things-smart-investors-check-before-buying-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/7-things-smart-investors-check-before-buying-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/7-things-smart-investors-check-before-buying-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/7-things-smart-investors-check-before-buying-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/7-things-smart-investors-check-before-buying-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/buy-dholera-plot-without-visiting-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/buy-dholera-plot-without-visiting-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/buy-dholera-plot-without-visiting-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/buy-dholera-plot-without-visiting-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-visiting-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-plug-and-play-activation-area",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-plug-and-play-activation-area",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-plug-and-play-activation-area",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-plug-and-play-activation-area",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plug-and-play-activation-area",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-legal-land-investment-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-legal-land-investment-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-legal-land-investment-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-legal-land-investment-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-legal-land-investment-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-second-growth-phase",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-second-growth-phase",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-second-growth-phase",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-second-growth-phase",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-second-growth-phase",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-insider-leading-developer-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-insider-leading-developer-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-insider-leading-developer-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-insider-leading-developer-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-insider-leading-developer-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/residential-property-vs-plot-in-dholera-nri",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/residential-property-vs-plot-in-dholera-nri",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/residential-property-vs-plot-in-dholera-nri",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/residential-property-vs-plot-in-dholera-nri",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/residential-property-vs-plot-in-dholera-nri",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-residential-plots-for-nri",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-residential-plots-for-nri",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-residential-plots-for-nri",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-residential-plots-for-nri",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-residential-plots-for-nri",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/waiting-dholera-investment-cost",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/waiting-dholera-investment-cost",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/waiting-dholera-investment-cost",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/waiting-dholera-investment-cost",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/waiting-dholera-investment-cost",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-sir-plot-price-evolution",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-sir-plot-price-evolution",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-plot-price-evolution",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-plot-price-evolution",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-sir-plot-price-evolution",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-2025-progress-developments-update",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-2025-progress-developments-update",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-2025-progress-developments-update",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-2025-progress-developments-update",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-2025-progress-developments-update",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/how-connectivity-is-shaping-dholera-growth",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/how-connectivity-is-shaping-dholera-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/how-connectivity-is-shaping-dholera-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/choose-right-developer-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/choose-right-developer-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/choose-right-developer-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/choose-right-developer-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/choose-right-developer-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-industrial-growth-and-development-hub",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-industrial-growth-and-development-hub",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-industrial-growth-and-development-hub",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-industrial-growth-and-development-hub",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-industrial-growth-and-development-hub",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/smaller-ticket-plots-dholera-smart-buyer-choice",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/smaller-ticket-plots-dholera-smart-buyer-choice",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/smaller-ticket-plots-dholera-smart-buyer-choice",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-sea-port-connectivity-growth",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-sea-port-connectivity-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/dholera-sea-port-connectivity-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-plot-growth-zone-check",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-plot-growth-zone-check",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-plot-growth-zone-check",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-plot-growth-zone-check",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-growth-zone-check",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/westwyn-residency-dholera-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/westwyn-residency-dholera-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/westwyn-residency-dholera-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/westwyn-residency-dholera-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/westwyn-residency-dholera-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-investor-event-for-nri-investors",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-investor-event-for-nri-investors",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-investor-event-for-nri-investors",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-investor-event-for-nri-investors",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-for-nri-investors",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-town-planning",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-town-planning",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-town-planning",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-town-planning",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-town-planning",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-international-airport-global-connectivity-gujarat",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-international-airport-global-connectivity-gujarat",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-international-airport-global-connectivity-gujarat",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-international-airport-global-connectivity-gujarat",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-international-airport-global-connectivity-gujarat",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/smart-investors-buy-plots-dholera-smart-city-early",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/smart-investors-buy-plots-dholera-smart-city-early",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/smart-investors-buy-plots-dholera-smart-city-early",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/smart-investors-buy-plots-dholera-smart-city-early",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/smart-investors-buy-plots-dholera-smart-city-early",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-connectivity-industrial-growth",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-connectivity-industrial-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-connectivity-industrial-growth",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-connectivity-industrial-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-connectivity-industrial-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-water-scarcity-solutions",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-smart-city-water-scarcity-solutions",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-smart-city-water-scarcity-solutions",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-water-scarcity-solutions",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/dholera-smart-city-water-scarcity-solutions"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/dholera-smart-city-water-scarcity-solutions",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-investment-for-singapore-nri",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-investment-for-singapore-nri",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-investment-for-singapore-nri",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-investment-for-singapore-nri",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-singapore-nri",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/buy-dholera-plot-without-site-visit",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/buy-dholera-plot-without-site-visit",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/buy-dholera-plot-without-site-visit",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/buy-dholera-plot-without-site-visit",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plot-without-site-visit",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/how-will-dholera-create-jobs-and-drive-gujarat-s-economy",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-transforming-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/kuwait-nri-investment-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/kuwait-nri-investment-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/kuwait-nri-investment-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/kuwait-nri-investment-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/kuwait-nri-investment-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-news-2026-industrial-growth",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-news-2026-industrial-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-news-2026-industrial-growth",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-news-2026-industrial-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-news-2026-industrial-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/plots-near-bhimnath-railway-station-dholera-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/plots-near-bhimnath-railway-station-dholera-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/plots-near-bhimnath-railway-station-dholera-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/plots-near-bhimnath-railway-station-dholera-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/plots-near-bhimnath-railway-station-dholera-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dicdl-managing-dholera-sir-development",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dicdl-managing-dholera-sir-development",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dicdl-managing-dholera-sir-development",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dicdl-managing-dholera-sir-development",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dicdl-managing-dholera-sir-development",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-global-experts",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-global-experts",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-global-experts",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-global-experts",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-global-experts",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/semiconductor-chip-revolution",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/semiconductor-chip-revolution",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/semiconductor-chip-revolution",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/semiconductor-chip-revolution",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-chip-revolution",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/global-real-estate-shift-dubai-to-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/global-real-estate-shift-dubai-to-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/global-real-estate-shift-dubai-to-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/inox-air-500cr-dholera-semiconductor-hub",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/inox-air-500cr-dholera-semiconductor-hub",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/inox-air-500cr-dholera-semiconductor-hub",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/inox-air-500cr-dholera-semiconductor-hub",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/inox-air-500cr-dholera-semiconductor-hub",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/buying-plots-near-dholera-international-airport",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/buying-plots-near-dholera-international-airport",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/buying-plots-near-dholera-international-airport",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/buying-plots-near-dholera-international-airport",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buying-plots-near-dholera-international-airport",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/top-10-companies-invested-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/top-10-companies-invested-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/top-10-companies-invested-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/top-10-companies-invested-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/top-10-companies-invested-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-riverfront-transforming-dholera-infrastructure",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-riverfront-transforming-dholera-infrastructure",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-riverfront-transforming-dholera-infrastructure",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-riverfront-transforming-dholera-infrastructure",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-riverfront-transforming-dholera-infrastructure",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-infrastructure-manufacturing",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-infrastructure-manufacturing",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-infrastructure-manufacturing",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-infrastructure-manufacturing",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-infrastructure-manufacturing",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-logistics-manufacturing-hub",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-logistics-manufacturing-hub",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-logistics-manufacturing-hub",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-logistics-manufacturing-hub",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-logistics-manufacturing-hub",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/semiconductor-fab-dholera-tata-timeline-2024-2027",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/semiconductor-fab-dholera-tata-timeline-2024-2027",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/semiconductor-fab-dholera-tata-timeline-2024-2027",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-site-visit-with-dholera-insider-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-site-visit-with-dholera-insider-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-site-visit-with-dholera-insider-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-site-visit-with-dholera-insider-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-site-visit-with-dholera-insider-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-project-infrastructure-investment-potential",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-project-infrastructure-investment-potential",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-project-infrastructure-investment-potential",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-project-infrastructure-investment-potential",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-project-infrastructure-investment-potential",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/pm-modi-dream-project-dholera-sir-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/pm-modi-dream-project-dholera-sir-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/pm-modi-dream-project-dholera-sir-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/pm-modi-dream-project-dholera-sir-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/pm-modi-dream-project-dholera-sir-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-development-update-upcoming-projects",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-development-update-upcoming-projects",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-development-update-upcoming-projects",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-development-update-upcoming-projects",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-development-update-upcoming-projects",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/impact-ahmedabad-dholera-expressway-land-prices-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/investment-options-india-uae-nri-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/investment-options-india-uae-nri-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/investment-options-india-uae-nri-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/investment-options-india-uae-nri-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/investment-options-india-uae-nri-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-solar-park-plots-demand-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-solar-park-plots-demand-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-solar-park-plots-demand-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-solar-park-plots-demand-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-solar-park-plots-demand-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-top-choice-delhi-ncr-investors",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-investment-for-bahrain-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-investment-for-bahrain-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-investment-for-bahrain-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-investment-for-bahrain-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-bahrain-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-land-investment-for-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-land-investment-for-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-high-growth-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-high-growth-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-high-growth-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-high-growth-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-high-growth-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-india-s-solar-capital-with-5000-mw-mega-solar-park",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/government-approved-plots-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/government-approved-plots-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/government-approved-plots-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/government-approved-plots-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/government-approved-plots-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-smart-city-plots-smart-option-for-first-time-buyers",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-plot-price-2026-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-plot-price-2026-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-plot-price-2026-guide",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-plot-price-2026-guide",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plot-price-2026-guide",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-investor-event-gurgaon",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-investor-event-gurgaon",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-investor-event-gurgaon",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-investor-event-gurgaon",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investor-event-gurgaon",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/residential-zones-near-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/residential-zones-near-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/residential-zones-near-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/residential-zones-near-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/residential-zones-near-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/2026-ideal-year-buy-residential-plots-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/2026-ideal-year-buy-residential-plots-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/2026-ideal-year-buy-residential-plots-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/2026-ideal-year-buy-residential-plots-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/2026-ideal-year-buy-residential-plots-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/basic-amenities-in-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/basic-amenities-in-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/basic-amenities-in-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/basic-amenities-in-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/basic-amenities-in-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/ahmedabad-dholera-expressway-plots-price-impact",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/ahmedabad-dholera-expressway-plots-price-impact",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/ahmedabad-dholera-expressway-plots-price-impact",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/ahmedabad-dholera-expressway-plots-price-impact",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/ahmedabad-dholera-expressway-plots-price-impact",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-plots-vs-gold-smart-family-investment",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-plots-vs-gold-smart-family-investment",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-plots-vs-gold-smart-family-investment",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-plots-vs-gold-smart-family-investment",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-plots-vs-gold-smart-family-investment",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/why-dholera-smart-city-is-the-future-of-urban-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/why-dholera-smart-city-is-the-future-of-urban-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/why-dholera-smart-city-is-the-future-of-urban-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/inside-vs-outside-dholera-sir-benefit",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/inside-vs-outside-dholera-sir-benefit",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/inside-vs-outside-dholera-sir-benefit",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/inside-vs-outside-dholera-sir-benefit",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/inside-vs-outside-dholera-sir-benefit",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/buy-dholera-plots-in-prime-location",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/buy-dholera-plots-in-prime-location",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/buy-dholera-plots-in-prime-location",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/buy-dholera-plots-in-prime-location",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/buy-dholera-plots-in-prime-location",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-investment-for-hong-kong-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-investment-for-hong-kong-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-investment-for-hong-kong-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-investment-for-hong-kong-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-investment-for-hong-kong-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/gujarat-advanced-security-infrastructure-semiconductor-plants",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-advanced-security-infrastructure-semiconductor-plants",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-advanced-security-infrastructure-semiconductor-plants",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/gujarat-advanced-security-infrastructure-semiconductor-plants",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-advanced-security-infrastructure-semiconductor-plants"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-advanced-security-infrastructure-semiconductor-plants",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-india-first-100-seater-aircraft-manufacturing",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-india-first-100-seater-aircraft-manufacturing",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-india-first-100-seater-aircraft-manufacturing",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-india-first-100-seater-aircraft-manufacturing",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-india-first-100-seater-aircraft-manufacturing"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-india-first-100-seater-aircraft-manufacturing",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-monorail-route-development-2025",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-monorail-route-development-2025",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-monorail-route-development-2025",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-airport-aai-diacl-om-agreement",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-airport-aai-diacl-om-agreement",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-airport-aai-diacl-om-agreement",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-airport-aai-diacl-om-agreement",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-airport-aai-diacl-om-agreement"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-airport-aai-diacl-om-agreement",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-development-progress-2025-2040",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-smart-city-development-progress-2025-2040",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-smart-city-development-progress-2025-2040",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dhl-investment-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dhl-investment-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dhl-investment-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dhl-investment-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dhl-investment-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dhl-investment-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-international-airport-latest-update",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-international-airport-latest-update",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-international-airport-latest-update",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/gujarat-lt-vyoma-250mw-ai-data-centre-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-lt-vyoma-250mw-ai-data-centre-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-lt-vyoma-250mw-ai-data-centre-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/gujarat-lt-vyoma-250mw-ai-data-centre-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-lt-vyoma-250mw-ai-data-centre-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-lt-vyoma-250mw-ai-data-centre-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/tata-electronics-dholera-equipment-investment",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-dholera-equipment-investment",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-dholera-equipment-investment",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/tata-electronics-dholera-equipment-investment",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-dholera-equipment-investment"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-dholera-equipment-investment",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/tillman-global-10b-data-centre-dholera-india-digital-powerbase",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tillman-global-10b-data-centre-dholera-india-digital-powerbase",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tillman-global-10b-data-centre-dholera-india-digital-powerbase",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/tillman-global-10b-data-centre-dholera-india-digital-powerbase",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/tillman-global-10b-data-centre-dholera-india-digital-powerbase"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/tillman-global-10b-data-centre-dholera-india-digital-powerbase",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/htl-japan-dholera-semiconductor-ecosystem",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/htl-japan-dholera-semiconductor-ecosystem",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/htl-japan-dholera-semiconductor-ecosystem",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/htl-japan-dholera-semiconductor-ecosystem",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/htl-japan-dholera-semiconductor-ecosystem"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/htl-japan-dholera-semiconductor-ecosystem",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/adani-embraer-aircraft-final-assembly-line-india-dholera-bhogapuram",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/adani-embraer-aircraft-final-assembly-line-india-dholera-bhogapuram",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/adani-embraer-aircraft-final-assembly-line-india-dholera-bhogapuram",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/adani-embraer-aircraft-final-assembly-line-india-dholera-bhogapuram",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/adani-embraer-aircraft-final-assembly-line-india-dholera-bhogapuram"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/adani-embraer-aircraft-final-assembly-line-india-dholera-bhogapuram",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/gujarat-semiconnect-conference-2026-dholera-smart-city-impact",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconnect-conference-2026-dholera-smart-city-impact",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconnect-conference-2026-dholera-smart-city-impact",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/gujarat-semiconnect-conference-2026-dholera-smart-city-impact",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconnect-conference-2026-dholera-smart-city-impact"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconnect-conference-2026-dholera-smart-city-impact",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-solar-manufacturing-is-expanding-inox-renew",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-solar-manufacturing-is-expanding-inox-renew",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/dholera-solar-manufacturing-is-expanding-inox-renew",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/66-hectares-allocated-tata-semiconductor-sez-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/66-hectares-allocated-tata-semiconductor-sez-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/66-hectares-allocated-tata-semiconductor-sez-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/66-hectares-allocated-tata-semiconductor-sez-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/66-hectares-allocated-tata-semiconductor-sez-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/66-hectares-allocated-tata-semiconductor-sez-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/tata-intel-dholera-investment-news",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-intel-dholera-investment-news",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-intel-dholera-investment-news",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/tata-intel-dholera-investment-news",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/tata-intel-dholera-investment-news"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/tata-intel-dholera-investment-news",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/gujarat-cm-reviews-dholera-development-projects",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-cm-reviews-dholera-development-projects",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-cm-reviews-dholera-development-projects",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/gujarat-cm-reviews-dholera-development-projects",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-cm-reviews-dholera-development-projects"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-cm-reviews-dholera-development-projects",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/india-uae-defence-ties-trade-200-billion-2032-uae-investment-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/india-uae-defence-ties-trade-200-billion-2032-uae-investment-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/india-uae-defence-ties-trade-200-billion-2032-uae-investment-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/india-uae-defence-ties-trade-200-billion-2032-uae-investment-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/india-uae-defence-ties-trade-200-billion-2032-uae-investment-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/india-uae-defence-ties-trade-200-billion-2032-uae-investment-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/pm-modi-jewar-international-airport-dholera-aviation-hub",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/pm-modi-jewar-international-airport-dholera-aviation-hub",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/pm-modi-jewar-international-airport-dholera-aviation-hub",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/pm-modi-jewar-international-airport-dholera-aviation-hub",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/pm-modi-jewar-international-airport-dholera-aviation-hub"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/pm-modi-jewar-international-airport-dholera-aviation-hub",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/nagase-nippon-express-semiconductor-growth-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/nagase-nippon-express-semiconductor-growth-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/nagase-nippon-express-semiconductor-growth-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/nagase-nippon-express-semiconductor-growth-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/nagase-nippon-express-semiconductor-growth-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/nagase-nippon-express-semiconductor-growth-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/jabil-to-launch-1000-crore-silicon-photonics-plant-in-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/bhavnagar-dholera-railway-2026-update",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/bhavnagar-dholera-railway-2026-update",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/bhavnagar-dholera-railway-2026-update",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/bhavnagar-dholera-railway-2026-update",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/bhavnagar-dholera-railway-2026-update"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/bhavnagar-dholera-railway-2026-update",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-sounding-rocket-launch-2026-update",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sounding-rocket-launch-2026-update",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sounding-rocket-launch-2026-update",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-sounding-rocket-launch-2026-update",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sounding-rocket-launch-2026-update"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sounding-rocket-launch-2026-update",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/rohm-tata-electronics-semiconductor-hub-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/rohm-tata-electronics-semiconductor-hub-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/rohm-tata-electronics-semiconductor-hub-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/rohm-tata-electronics-semiconductor-hub-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/rohm-tata-electronics-semiconductor-hub-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/rohm-tata-electronics-semiconductor-hub-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/ahmedabad-dholera-expressway-inaugurated-by-pm-narendra-modi",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/ahmedabad-dholera-expressway-inaugurated-by-pm-narendra-modi",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/ahmedabad-dholera-expressway-inaugurated-by-pm-narendra-modi",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/ahmedabad-dholera-expressway-inaugurated-by-pm-narendra-modi",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/ahmedabad-dholera-expressway-inaugurated-by-pm-narendra-modi"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/ahmedabad-dholera-expressway-inaugurated-by-pm-narendra-modi",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/tata-vendor-park-dholera-chip-plant",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-vendor-park-dholera-chip-plant",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-vendor-park-dholera-chip-plant",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/tata-vendor-park-dholera-chip-plant",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/tata-vendor-park-dholera-chip-plant"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/tata-vendor-park-dholera-chip-plant",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-semiconductor-fab-asml-support",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semiconductor-fab-asml-support",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semiconductor-fab-asml-support",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-semiconductor-fab-asml-support",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semiconductor-fab-asml-support"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semiconductor-fab-asml-support",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/budget-2026-dholera-smart-city-semiconductor-msme-growth",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/budget-2026-dholera-smart-city-semiconductor-msme-growth",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/budget-2026-dholera-smart-city-semiconductor-msme-growth",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/budget-2026-dholera-smart-city-semiconductor-msme-growth",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/budget-2026-dholera-smart-city-semiconductor-msme-growth"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/budget-2026-dholera-smart-city-semiconductor-msme-growth",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/nextgen-8800cr-investment-semiconductor-fab-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/nextgen-8800cr-investment-semiconductor-fab-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/nextgen-8800cr-investment-semiconductor-fab-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/nextgen-8800cr-investment-semiconductor-fab-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/nextgen-8800cr-investment-semiconductor-fab-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/nextgen-8800cr-investment-semiconductor-fab-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/adani-microsoft-dholera-ai-data-centre",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/adani-microsoft-dholera-ai-data-centre",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/adani-microsoft-dholera-ai-data-centre",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/adani-microsoft-dholera-ai-data-centre",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/adani-microsoft-dholera-ai-data-centre"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/adani-microsoft-dholera-ai-data-centre",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/hyatt-place-hotel-coming-to-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/hyatt-place-hotel-coming-to-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/hyatt-place-hotel-coming-to-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/hyatt-place-hotel-coming-to-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/hyatt-place-hotel-coming-to-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/hyatt-place-hotel-coming-to-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-infrastructure-gujarat-budget-2026",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-infrastructure-gujarat-budget-2026",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-infrastructure-gujarat-budget-2026",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-sir-infrastructure-gujarat-budget-2026",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-infrastructure-gujarat-budget-2026"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-sir-infrastructure-gujarat-budget-2026",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/stt-gdc-data-centre-investment-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/stt-gdc-data-centre-investment-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/stt-gdc-data-centre-investment-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/stt-gdc-data-centre-investment-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/stt-gdc-data-centre-investment-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/stt-gdc-data-centre-investment-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/gujarat-semiconductor-news-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconductor-news-dholera",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconductor-news-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/gujarat-semiconductor-news-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconductor-news-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/gujarat-semiconductor-news-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/inox-air-dholera-gas-hub-nitrogen-production-soon",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/inox-air-dholera-gas-hub-nitrogen-production-soon",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/inox-air-dholera-gas-hub-nitrogen-production-soon",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/inox-air-dholera-gas-hub-nitrogen-production-soon",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/inox-air-dholera-gas-hub-nitrogen-production-soon"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/inox-air-dholera-gas-hub-nitrogen-production-soon",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/marine-electricals-115-crore-order-tata-semiconductor-dholera-smart-city",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/marine-electricals-115-crore-order-tata-semiconductor-dholera-smart-city",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/marine-electricals-115-crore-order-tata-semiconductor-dholera-smart-city",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/marine-electricals-115-crore-order-tata-semiconductor-dholera-smart-city",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/marine-electricals-115-crore-order-tata-semiconductor-dholera-smart-city"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/marine-electricals-115-crore-order-tata-semiconductor-dholera-smart-city",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/dholera-semi-high-speed-rail-project",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semi-high-speed-rail-project",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semi-high-speed-rail-project",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/dholera-semi-high-speed-rail-project",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semi-high-speed-rail-project"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/dholera-semi-high-speed-rail-project",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/tata-electronics-signs-16-mous-semicon-india",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-signs-16-mous-semicon-india",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-signs-16-mous-semicon-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/tata-electronics-signs-16-mous-semicon-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-signs-16-mous-semicon-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates/tata-electronics-signs-16-mous-semicon-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-international-airport-project-update-2025",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-international-airport-project-update-2025",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/dholera-international-airport-project-update-2025",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/what-makes-dholera-sir-smartest-investment-in-india",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/what-makes-dholera-sir-smartest-investment-in-india",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/what-makes-dholera-sir-smartest-investment-in-india",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/ahmedabad-dholera-expressway-transforming-gujarat-connectivity",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/renewable-energy-solar-park-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/renewable-energy-solar-park-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/renewable-energy-solar-park-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/abcd-building-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/abcd-building-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/",
+      "expectedDestination": "https://www.dholerainsider.com/",
+      "observedDestination": "https://www.dholerainsider.com/",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/",
+          "status": 301,
+          "location": "https://dholerainsider.com/"
+        },
+        {
+          "url": "https://dholerainsider.com/",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/"
+        },
+        {
+          "url": "https://www.dholerainsider.com/",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/about-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/about-dholera-sir",
+          "status": 301,
+          "location": "https://dholerainsider.com/about-dholera-sir"
+        },
+        {
+          "url": "https://dholerainsider.com/about-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/dholera-sir-blogs",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/dholera-sir-blogs",
+          "status": 301,
+          "location": "https://dholerainsider.com/dholera-sir-blogs"
+        },
+        {
+          "url": "https://dholerainsider.com/dholera-sir-blogs",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/dholera-sir-updates",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/dholera-sir-updates",
+          "status": 301,
+          "location": "https://dholerainsider.com/dholera-sir-updates"
+        },
+        {
+          "url": "https://dholerainsider.com/dholera-sir-updates",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/inside-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/inside-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/inside-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/inside-dholera",
+          "status": 301,
+          "location": "https://dholerainsider.com/inside-dholera"
+        },
+        {
+          "url": "https://dholerainsider.com/inside-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://www.dholerainsider.com/inside-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://www.dholerainsider.com/inside-dholera",
+          "status": 301,
+          "location": "https://www.dholerainsider.com/inside-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/blogs",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/blogs",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/blogs",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/blogs",
+          "status": 301,
+          "location": "https://dholerainsider.com/blogs"
+        },
+        {
+          "url": "https://dholerainsider.com/blogs",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://www.dholerainsider.com/blogs",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://www.dholerainsider.com/blogs",
+          "status": 301,
+          "location": "https://www.dholerainsider.com/blogs"
+        },
+        {
+          "url": "https://www.dholerainsider.com/blogs",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-updates",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-updates"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-updates",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/blogs/dholera-land-investment-for-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/blogs/dholera-land-investment-for-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/blogs/dholera-land-investment-for-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/blogs/dholera-land-investment-for-nris",
+          "status": 301,
+          "location": "https://dholerainsider.com/blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://dholerainsider.com/blogs/dholera-land-investment-for-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://www.dholerainsider.com/blogs/dholera-land-investment-for-nris",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://www.dholerainsider.com/blogs/dholera-land-investment-for-nris",
+          "status": 301,
+          "location": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris/",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris/",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+          "status": 301,
+          "location": "https://dholerainsider.com/inside-dholera/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://www.dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://www.dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+          "status": 301,
+          "location": "https://www.dholerainsider.com/inside-dholera/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/abcd-building-dholera-sir",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/inside-dholera/abcd-building-dholera-sir/",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/inside-dholera/abcd-building-dholera-sir/",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/abcd-building-dholera-sir",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "http://dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+          "status": 301,
+          "location": "https://dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "http://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "hops": 2,
+      "steps": [
+        {
+          "url": "http://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+          "status": 301,
+          "location": "https://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": false,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera/",
+      "expectedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "observedDestination": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/tata-semiconductor-plant-in-dholera/",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera"
+        },
+        {
+          "url": "https://www.dholerainsider.com/about-dholera-sir/tata-semiconductor-plant-in-dholera",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris?utm_source=redirect-audit",
+      "expectedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris?utm_source=redirect-audit",
+      "observedDestination": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris?utm_source=redirect-audit",
+      "hops": 1,
+      "steps": [
+        {
+          "url": "https://www.dholerainsider.com/blogs/dholera-land-investment-for-nris?utm_source=redirect-audit",
+          "status": 308,
+          "location": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris?utm_source=redirect-audit"
+        },
+        {
+          "url": "https://www.dholerainsider.com/dholera-sir-blogs/dholera-land-investment-for-nris?utm_source=redirect-audit",
+          "status": 200
+        }
+      ],
+      "passed": true,
+      "status": 200
+    }
+  ]
+}

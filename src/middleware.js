@@ -7,6 +7,11 @@ const legacyIndexes = {
   "/blogs": "/dholera-sir-updates",
   "/inside-dholera": "/about-dholera-sir",
 };
+// Preserve existing inbound links with this known typo. Other CMS slugs remain
+// case-sensitive, so legitimately capitalized slugs keep their original URLs.
+const articleSlugAliases = new Map([
+  ["dholera-SIR-plot-price-evolution", "dholera-sir-plot-price-evolution"],
+]);
 
 function redirectTo(request, pathname, origin = ARTICLE_ORIGIN) {
   const destination = new URL(origin);
@@ -89,7 +94,8 @@ export async function middleware(request) {
 
   let slug;
   try {
-    slug = decodeURIComponent(match[2]);
+    const decodedSlug = decodeURIComponent(match[2]);
+    slug = articleSlugAliases.get(decodedSlug) || decodedSlug;
   } catch {
     return new NextResponse("Page not found", { status: 404 });
   }
