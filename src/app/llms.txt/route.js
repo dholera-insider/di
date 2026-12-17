@@ -94,7 +94,7 @@ export async function GET() {
   const sections = [
     "# Dholera Insider",
     "",
-    "> Official information, news, blogs, and resources about Dholera Smart City from Dholera Insider.",
+    ">Dholera Insider helps NRIs explore verified residential plots in Dholera with clear documentation, transparent processes, and dedicated investment support.",
     "",
     "## Main pages",
     ...PUBLIC_STATIC_PAGES.map((page) =>

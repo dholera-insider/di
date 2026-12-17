@@ -2,7 +2,7 @@ export const PUBLIC_STATIC_PAGES = [
   {
     url: "https://www.dholerainsider.com",
     title: "Dholera Insider",
-    description: "Dholera Smart City insights and residential plot guidance for NRI investors.",
+    description: "Dholera Smart City insights and residential plotfor NRI investors.",
     priority: 1.0,
     changeFrequency: "daily",
   },
