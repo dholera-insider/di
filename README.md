@@ -1,5 +1,24 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Cache maintenance
+
+Preview disposable cache storage with `npm run cache:report`. After stopping the
+Next.js server, run `npm run cache:clean` to remove compiler caches. The command
+keeps the built site, optimized images, and cached CMS content. The next build or
+development start will regenerate compiler caches as needed.
+
+To also remove optimized images and CMS data, preview with
+`npm run cache:report -- --runtime`, then run `npm run cache:clean -- --runtime`
+while the server is stopped. These caches regenerate on demand, so the first
+requests after this deeper cleanup can be slower. Never delete the entire `.next`
+directory on a running deployment: it contains the files needed to serve the site.
+
+Public blog and event content uses a 60-second revalidation window. Mega Projects
+image lookups use a one-hour window and run on the server. The existing secret
+protected `POST /api/revalidate?secret=...` endpoint invalidates their `posts` tag,
+including the sitemap and content index. Lead submissions and visitor country
+responses remain uncached.
+
 ## Getting Started
 
 First, run the development server:

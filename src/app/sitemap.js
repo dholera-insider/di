@@ -28,13 +28,16 @@ const POSTS_QUERY = `
 export default async function sitemap() {
   const [blogs, updates, aboutDholera] = await Promise.all([
     sitemapClient.fetch(POSTS_QUERY, { category: "Blog" }, {
-      next: { revalidate: 60 },
+      cache: "force-cache",
+      next: { revalidate: 60, tags: ["posts"] },
     }),
     sitemapClient.fetch(POSTS_QUERY, { category: "Updates" }, {
-      next: { revalidate: 60 },
+      cache: "force-cache",
+      next: { revalidate: 60, tags: ["posts"] },
     }),
     sitemapClient.fetch(POSTS_QUERY, { category: "project-Info" }, {
-      next: { revalidate: 60 },
+      cache: "force-cache",
+      next: { revalidate: 60, tags: ["posts"] },
     }),
   ]);
 

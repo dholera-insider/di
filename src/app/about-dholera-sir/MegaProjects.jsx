@@ -1,114 +1,50 @@
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { megaProjects } from "@/lib/mega-projects.mjs";
-
+import { SANITY_IMAGES_QUERY, createImageCandidates } from "@/lib/mega-project-images.mjs";
 import MegaProjectsSliderClient from "./MegaProjectsSliderClient";
 
-/* =========================================================
-   SANITY QUERY
+const imageClient = client.withConfig({ useCdn: false, perspective: "published" });
 
-   No title matching.
-
-   We simply fetch 9 main images and assign:
-   image 1 -> project 1
-   image 2 -> project 2
-   image 3 -> project 3
-   etc.
-   ========================================================= */
-
-const SANITY_IMAGES_QUERY = `
-  *[
-    defined(mainImage.asset)
-  ]
-  | order(_createdAt asc)
-  [0...9]
-  {
-    mainImage {
-      ...,
-      asset-> {
-        _id,
-        url
-      }
-    }
-  }
-`;
-
-/* =========================================================
-   IMAGE URL
-
-   Use Sanity CDN resizing instead of sending giant originals.
-
-   900x560 is already more than enough for these cards.
-   ========================================================= */
-
-function getOptimizedSanityImage(mainImage) {
-  if (!mainImage) return null;
-
+function optimizeImage(imageUrl) {
   try {
-    return urlFor(mainImage)
+    return urlFor(imageUrl)
       .width(900)
       .height(560)
       .fit("crop")
       .auto("format")
       .quality(82)
       .url();
-  } catch (error) {
-    return mainImage?.asset?.url || null;
+  } catch {
+    return imageUrl;
   }
 }
 
-/* =========================================================
-   SERVER COMPONENT
-   ========================================================= */
-
 export default async function MegaProjectsSlider() {
-  let sanityDocuments = [];
+  let sanityItems = [];
 
   try {
-    sanityDocuments = await client.fetch(
-      SANITY_IMAGES_QUERY,
-      {},
-      {
-        next: {
-          revalidate: 3600,
-        },
-      }
-    );
+    const documents = await imageClient.fetch(SANITY_IMAGES_QUERY, {}, {
+      cache: "force-cache",
+      next: { revalidate: 3600, tags: ["posts"] },
+    });
+    sanityItems = Array.isArray(documents)
+      ? documents.filter((item) => item?.imageUrl).map((item) => ({
+          ...item,
+          imageUrl: optimizeImage(item.imageUrl),
+        }))
+      : [];
   } catch (error) {
-    console.error(
-      "Mega Projects: unable to fetch Sanity images:",
-      error
-    );
+    console.error("Mega Projects: unable to fetch Sanity images:", error);
   }
 
-  const sanityImages = Array.isArray(sanityDocuments)
-    ? sanityDocuments
-        .map((document) =>
-          getOptimizedSanityImage(document?.mainImage)
-        )
-        .filter(Boolean)
-    : [];
+  // Preserve the existing title/slug matching and fallback order. Send only the
+  // resolved cards to the browser, avoiding a second CMS request on hydration.
+  const projects = megaProjects.map((project, index) => ({
+    ...project,
+    // Keep two backups without serializing the whole image library per card.
+    imageCandidates: createImageCandidates(project, index, sanityItems).slice(0, 3),
+  }));
 
-  /*
-   * Sequential image assignment.
-   *
-   * If Sanity temporarily returns fewer than 9 images,
-   * existing images are cycled so cards never become blank.
-   */
-  const projectsWithImages = megaProjects.map(
-    (project, index) => ({
-      ...project,
-
-      image:
-        sanityImages.length > 0
-          ? sanityImages[index % sanityImages.length]
-          : null,
-    })
-  );
-
-  return (
-    <MegaProjectsSliderClient
-      projects={projectsWithImages}
-    />
-  );
+  return <MegaProjectsSliderClient projects={projects} />;
 }

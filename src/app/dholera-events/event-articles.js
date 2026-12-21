@@ -1,5 +1,7 @@
 import { client } from "@/sanity/lib/client";
 
+const eventClient = client.withConfig({ useCdn: false, perspective: "published" });
+
 const eventArticlesQuery = `*[
   _type == "post" && !(_id in path("drafts.**")) &&
   (count(categories[@->title == $category || @->slug.current in $slugs]) > 0 ||
@@ -13,5 +15,9 @@ const eventArticlesQuery = `*[
 
 export const eventArticlePath = (post) => `/dholera-events/${encodeURIComponent(post.slug.current)}`;
 export async function getEventArticles(slug = null) {
-  return client.withConfig({ useCdn: false, perspective: "published" }).fetch(eventArticlesQuery, { category: "Dholera-Events", slugs: ["dholera-events", "dholera-event"], slug }, { cache: "no-store" });
+  return eventClient.fetch(
+    eventArticlesQuery,
+    { category: "Dholera-Events", slugs: ["dholera-events", "dholera-event"], slug },
+    { cache: "force-cache", next: { revalidate: 60, tags: ["posts"] } },
+  );
 }

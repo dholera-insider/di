@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cache:report": "node scripts/clean-cache.mjs --dry-run",
+    "cache:clean": "node scripts/clean-cache.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^3.2.0",
