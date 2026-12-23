@@ -164,6 +164,70 @@ html {
   }
 }
 
+@keyframes whatsapp-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.6;
+  }
+
+  55%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsapp-wiggle {
+  0%,
+  5%,
+  25%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  10%,
+  20% {
+    transform: rotate(-10deg);
+  }
+
+  15% {
+    transform: rotate(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-attention::before,
+  .whatsapp-attention::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #25d366;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: whatsapp-ripple 3.6s ease-out infinite;
+  }
+
+  .whatsapp-attention::after {
+    animation-delay: 0.65s;
+  }
+
+  .whatsapp-attention > svg {
+    animation: whatsapp-wiggle 5.5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .whatsapp-attention:is(:hover, :focus-visible, :active)::before,
+  .whatsapp-attention:is(:hover, :focus-visible, :active)::after,
+  .whatsapp-attention:is(:hover, :focus-visible, :active) > svg {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

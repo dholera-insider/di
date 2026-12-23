@@ -751,6 +751,8 @@ export default function Whatsapp() {
 
           md:hidden
 
+          ${pathname === "/" && !isDragging ? "whatsapp-attention" : ""}
+
           focus-visible:outline-none
           focus-visible:ring-2
           focus-visible:ring-[#051A3A]

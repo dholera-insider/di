@@ -22,11 +22,11 @@ export default function BlogCard({ post }) {
     <Link
       href={post.href || getArticlePath(post) || "#"}
       prefetch={false}
-      className="group"
+      className="group block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6C343] focus-visible:ring-offset-4 focus-visible:ring-offset-[#051A3A]"
     >
-      <div className="bg-white rounded-[8px] shadow-md overflow-hidden h-full hover:shadow-[#f6c343] hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1 border border-gray-200">
+      <div className="flex h-full flex-col bg-white rounded-[8px] shadow-md overflow-hidden hover:shadow-[#f6c343] hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1 border border-gray-200">
         {/* Blog Image */}
-        <div className="relative h-52">
+        <div className="relative h-52 shrink-0">
           {post.imageUrl ? (
             <Image
               src={post.imageUrl}
@@ -42,18 +42,18 @@ export default function BlogCard({ post }) {
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="flex flex-1 flex-col p-6">
           <h2 className="text-xl font-bold mb-3 text-black group-hover:text-[#F6C343] line-clamp-2 transition-colors">
             {post.title}
           </h2>
 
           <div className="border-t border-gray-200 pt-4 mt-auto">
-            <div className="flex justify-between text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
               <p className="text-sm text-black">
                 {formatDate(post.publishedAt || post._createdAt)}
               </p>
-              <span className="font-medium hover:underline text-[#F6C343]">
-                Read More →
+              <span className="ml-auto shrink-0 whitespace-nowrap text-sm font-bold text-[#F6C343]">
+                Read More &rarr;
               </span>
             </div>
           </div>

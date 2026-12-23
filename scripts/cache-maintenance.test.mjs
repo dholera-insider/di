@@ -21,7 +21,14 @@ function compile(relative, mocks) {
   });
   const mod = { exports: {} };
   new Function("require", "module", "exports", code)(
-    (name) => Object.hasOwn(mocks, name) ? mocks[name] : require(name), mod, mod.exports,
+    (name) => {
+      if (Object.hasOwn(mocks, name)) return mocks[name];
+      if (name.startsWith("@/app/assets/") && name.endsWith(".webp")) {
+        assert.ok(existsSync(path.join(root, "src", name.slice(2))), `Missing image: ${name}`);
+        return { src: `/_next/static/media/${path.basename(name)}` };
+      }
+      return require(name);
+    }, mod, mod.exports,
   );
   return mod.exports;
 }
@@ -122,8 +129,13 @@ test("Mega Projects render with cached, resized images before browser hydration"
   const requests = [];
   const builder = require("@sanity/image-url")({ projectId: "example", dataset: "production" });
   const { default: Slider } = compile("src/app/about-dholera-sir/MegaProjects.jsx", {
+    "next/cache": { unstable_cache: (callback, keys, options) => {
+      assert.deepEqual(keys, ["mega-project-images"]);
+      assert.deepEqual(options, { revalidate: 300, tags: ["posts"] });
+      return callback;
+    } },
     "@/sanity/lib/client": { client: { withConfig: (config) => {
-      assert.deepEqual(config, { useCdn: false, perspective: "published" });
+      assert.deepEqual(config, { useCdn: false, perspective: "published", maxRetries: 0, timeout: 3000 });
       return { fetch: async (...args) => {
         requests.push(args);
         return Array.from({ length: 5 }, (_, index) => ({
@@ -142,6 +154,7 @@ test("Mega Projects render with cached, resized images before browser hydration"
   assert.deepEqual(requests[0][2], { cache: "force-cache", next: { revalidate: 3600, tags: ["posts"] } });
   assert.equal(result.props.projects.length, megaProjects.length);
   assert.ok(result.props.projects.every((project) => project.imageCandidates.length === 3));
+  assert.ok(result.props.projects.every((project) => project.imageCandidates.at(-1) === project.fallbackImageSrc));
   const image = new URL(result.props.projects[0].imageCandidates[0]);
   assert.equal(image.searchParams.get("w"), "900");
   assert.equal(image.searchParams.get("auto"), "format");

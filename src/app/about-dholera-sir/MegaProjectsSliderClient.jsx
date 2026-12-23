@@ -531,9 +531,7 @@ export default function MegaProjectsSliderClient({ projects = [] }) {
 
               const candidates = project.imageCandidates || [];
 
-              const imageUrl = candidates.length
-                ? candidates[candidateIndex % candidates.length]
-                : null;
+              const imageUrl = candidates[candidateIndex] || null;
 
               const priorityImage = !isPreview && realIndex <= 2;
 
@@ -564,7 +562,11 @@ export default function MegaProjectsSliderClient({ projects = [] }) {
                         <Image
                           key={`${realIndex}-${imageUrl}`}
                           src={imageUrl}
-                          alt={project.title}
+                          alt={
+                            imageUrl === project.fallbackImageSrc
+                              ? project.fallbackImageAlt || project.title
+                              : project.title
+                          }
                           fill
                           priority={priorityImage}
                           quality={85}
@@ -577,17 +579,12 @@ export default function MegaProjectsSliderClient({ projects = [] }) {
                             "
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                           onError={() => {
-                            /*
-                             * Current Sanity image failed.
-                             * Automatically try another Sanity image.
-                             */
-
                             setImageFallbackIndexes((previous) => {
                               const current = previous[realIndex] || 0;
 
                               if (
                                 current !== candidateIndex ||
-                                current >= candidates.length - 1
+                                current >= candidates.length
                               ) {
                                 return previous;
                               }
@@ -603,7 +600,7 @@ export default function MegaProjectsSliderClient({ projects = [] }) {
                       ) : (
                         <div className="absolute inset-0 flex items-center justify-center bg-[#EEF2F9] px-5 text-center">
                           <span className="text-xs font-medium text-[#788394]">
-                            No Sanity images found
+                            Image unavailable
                           </span>
                         </div>
                       )}

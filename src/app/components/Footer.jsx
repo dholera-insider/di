@@ -221,6 +221,7 @@ const Footer = () => {
                 <li key={href}>
                   <Link
                     href={href}
+                    target="_blank"
                     className="
                       group
                       flex

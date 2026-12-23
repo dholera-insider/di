@@ -19,11 +19,11 @@ export default function BlogCard({ blog }) {
   return (
     <Link
       href={blog.href || getArticlePath(blog) || "#"}
-      className="group"
+      className="group block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6C343] focus-visible:ring-offset-4 focus-visible:ring-offset-white"
     >
-      <div className="bg-white rounded-[8px] shadow-md hover:shadow-[#f6c343] overflow-hidden h-full hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1 border border-gray-200">
+      <div className="flex h-full flex-col bg-white rounded-[8px] shadow-md hover:shadow-[#f6c343] overflow-hidden hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1 border border-gray-200">
         {/* Blog Image */}
-        <div className="relative h-52">
+        <div className="relative h-52 shrink-0">
           {blog.imageUrl ? (
             <Image
               src={blog.imageUrl}
@@ -39,14 +39,14 @@ export default function BlogCard({ blog }) {
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="flex flex-1 flex-col p-6">
           <h2 className="text-xl font-bold mb-3 text-black group-hover:text-[#F6C343] line-clamp-2 transition-colors">
             {blog.title}
           </h2>
 
           {/* Footer with "Read More" */}
           <div className="border-t border-gray-200 pt-4 mt-auto">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
               <div className="flex items-center justify-center">
                 <span className="inline-block w-2 h-2 rounded-full bg-[#051A3A] mr-2"></span>
                 <span className="text-black">
@@ -55,7 +55,7 @@ export default function BlogCard({ blog }) {
                   </span>
                 </span>
               </div>
-              <span className="text-[#F6C343] font-medium">
+              <span className="ml-auto shrink-0 whitespace-nowrap text-sm font-bold text-[#F6C343]">
                 Read More &rarr;
               </span>
             </div>
