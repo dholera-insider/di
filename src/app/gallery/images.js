@@ -15,7 +15,6 @@ import img14 from "@/app/assets/gallery/tata-semiconductor-plant-dholera-insider
 import img15 from "@/app/assets/gallery/torrent-power-substation-dholera-insider.webp";
 import img16 from "@/app/assets/gallery/dholera-solar-park-dholera-insider.webp";
 import img17 from "@/app/assets/gallery/522-room-tata-hotel-fedra-pipli-state-highway-dholera-insider.webp";
-import img18 from "@/app/assets/gallery/westwyn-estate-residential-plots-dholera-insider.webp";
 
 export const galleryImages = [
   {
@@ -27,7 +26,7 @@ export const galleryImages = [
   {
     id: 2,
     src: img2,
-    alt: "Man-made river in Activation Area of Dholera",
+    alt: "Man made river in Activation Area of Dholera",
     caption: "Man-made river development in Dholera Activation Area",
   },
   {
@@ -123,10 +122,5 @@ export const galleryImages = [
     alt: "Tata Hotel on Fedra–Pipli Highway",
     caption: "522-Room Tata Hotel – Fedra–Pipli State Highway",
   },
-  {
-    id: 18,
-    src: img18,
-    alt: "Residential Plots in Dholera",
-    caption: "Westwyn Estate – Residential Plots in Dholera",
-  },
+
 ];
