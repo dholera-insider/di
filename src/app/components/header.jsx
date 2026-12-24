@@ -5,7 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
-import logo from "@/app/assets/icons/NewLogo.webp";
+import christmasLogo from "@/app/assets/icons/NewLogo-christmas.webp";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineDown } from "react-icons/ai";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import { MenuIcon } from "lucide-react";
@@ -240,32 +240,28 @@ const Header = () => {
         <div className="absolute inset-0 bg-[#0b1d3a]"></div>
 
         <div className="w-full max-w-7xl mx-auto h-full flex justify-between items-center relative site-gutter">
-          {/* Enhanced Logo */}
+          {/* Christmas logo inspired by the festive DI reference. */}
           <MotionLink
             prefetch={prefetchLinks}
             href="/"
-            className="group shrink-0"
-            whileHover={{ scale: 1.05, rotate: 2 }}
+            aria-label="Dholera Insider home"
+            className="group shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6C343] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1d3a]"
+            whileHover={{ scale: 1.025 }}
             whileTap={{ scale: 0.95 }}
           >
-            <div
-              className="relative h-16 w-20 transition-all duration-300 lg:h-24 lg:w-24"
-            >
-              <div className="absolute inset-0  blur-lg group-hover:blur-xl transition-all duration-300"></div>
+            <div className="relative h-[72px] w-32 lg:w-28 xl:w-32">
               <Image
-                src={logo}
-                alt="Dholera Insider Logo"
-                width={100}
-                height={100}
-                className="relative z-10 h-full w-full object-contain drop-shadow-2xl lg:h-[100px] lg:w-[100px]"
+                src={christmasLogo}
+                alt="Dholera Insider Christmas logo with a Santa hat, decorated tree and gifts"
+                fill
+                sizes="(min-width: 1280px) 128px, (min-width: 1024px) 112px, 128px"
+                className="object-contain"
                 priority={!isInvestorPage && !isHomePage}
                 loading="eager"
                 quality={85}
                 placeholder="blur"
                 fetchPriority={isInvestorPage || isHomePage ? "auto" : "high"}
               />
-
-
             </div>
           </MotionLink>
 
