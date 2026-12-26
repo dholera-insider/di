@@ -28,13 +28,14 @@ export const eventBackgroundImage = eventEight;
 // Keep event details consistent across the page sections.
 export const upcomingEvent = {
   title: "DholeraNowOrNever",
-  date: "To Be Announced",
-  dateTime: null,
-  day: "12",
-  month: "December",
-  year: "2026",
-  time: "To Be Confirmed",
-  location: "To Be Announced",
+  date: "9 January 2027",
+  dateTime: "2027-01-09",
+  day: "9",
+  month: "January",
+  year: "2027",
+  time: "10 AM - 7 PM",
+  location: "Sector 63, Noida",
+  address: "A 32, Ground Floor, A Block, Sector 63, Noida 201301",
 };
 
 export const heroHighlights = [

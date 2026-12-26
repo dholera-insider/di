@@ -37,13 +37,13 @@ const topicIcons = [Building2, ChartNoAxesCombined, Globe, FileCheck2, MapPinned
 export const metadata = {
   title: "Dholera Investor Event for NRIs | Dholera Insider",
   description:
-    "Join the Dholera Investor Event online or in Gurgaon to explore Smart City growth, plot options and legal checks with experts. Register now.",
+    "Join the Dholera Investor Event online or in Noida to explore Smart City growth, plot options and legal checks with experts. Register now.",
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Dholera Investor Event for NRIs | Dholera Insider",
     description:
-      "Explore Dholera Smart City's development and investment opportunities. Attend the investor event in Gurgaon or connect virtually from anywhere.",
+      "Explore Dholera Smart City's development and investment opportunities. Attend the investor event in Noida or connect virtually from anywhere.",
     url: PAGE_URL,
     type: "website",
     siteName: "Dholera Insider",
@@ -159,7 +159,10 @@ export default function DholeraEventsPage() {
             </div>
             <div>
               <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6C7484]"><MapPin aria-hidden="true" className="h-4 w-4" />Venue</dt>
-              <dd className="mt-2 text-sm font-semibold">{upcomingEvent.location}</dd>
+              <dd className="mt-2 text-sm font-semibold">
+                {upcomingEvent.location}
+                <span className="mt-1 block font-normal leading-6 text-[#6C7484]">{upcomingEvent.address}</span>
+              </dd>
             </div>
             <div>
               <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6C7484]"><Globe aria-hidden="true" className="h-4 w-4" />Connect Virtually</dt>
@@ -194,6 +197,10 @@ export default function DholeraEventsPage() {
         </div>
       </section>
 
+      <section id="past-events" aria-labelledby="past-events-heading" className="site-gutter mx-auto max-w-7xl scroll-mt-28 pb-10 pt-4 sm:pt-14 lg:pt-2">
+        <EventShowcase heading={<SectionHeading id="past-events-heading">Our <span className={goldText}>Successful Events</span></SectionHeading>} />
+      </section>
+      
       <section aria-labelledby="virtual-attendance-heading" className="site-gutter mx-auto max-w-7xl py-10 sm:py-14 lg:py-16">
         <SectionHeading id="virtual-attendance-heading">Attend the Dholera Investor Event from Anywhere</SectionHeading>
         <p className="mt-5 max-w-3xl text-sm leading-7 text-[#6C7484] sm:text-base">
@@ -213,9 +220,7 @@ export default function DholeraEventsPage() {
         </a>
       </section>
 
-      <section id="past-events" aria-labelledby="past-events-heading" className="site-gutter mx-auto max-w-7xl scroll-mt-28 pb-10 pt-4 sm:pt-14 lg:pt-2">
-        <EventShowcase heading={<SectionHeading id="past-events-heading">Our <span className={goldText}>Successful Events</span></SectionHeading>} />
-      </section>
+
 
       <EventBlogs />
 
