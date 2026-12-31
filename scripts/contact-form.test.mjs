@@ -38,6 +38,9 @@ const phoneModule = compile("src/app/components/InternationalPhoneInput.jsx", {
 });
 const ContactForm = compile("src/app/components/Contactform.jsx", {
   "./InternationalPhoneInput": phoneModule,
+  "lucide-react": Object.fromEntries(
+    ["CalendarDays", "Clock3"].map(name => [name, props => React.createElement("svg", props)]),
+  ),
   "framer-motion": {
     motion: { div: ({ initial, animate, exit, transition, ...props }) => React.createElement("div", props) },
   },
@@ -50,7 +53,10 @@ const ContactPage = compile("src/app/contact/ContactPageClient.jsx", {
       .map(name => [name, props => React.createElement("svg", props)]),
   ),
 }).default;
-const { POST } = compile("src/app/api/lead/route.js");
+const { upcomingEvent } = compile("src/app/dholera-events/upcoming-event.js");
+const { POST } = compile("src/app/api/lead/route.js", {
+  "../../dholera-events/upcoming-event": { upcomingEvent },
+});
 const json = (body, status = 200) => Response.json(body, { status });
 const validLead = { fullName: "Test Visitor", phone: "+919876543210", recaptchaToken: "test-token" };
 const leadRequest = (body = validLead, url = "https://www.dholerainsider.com/api/lead") => new Request(url, {
@@ -74,6 +80,7 @@ async function mountForm(t, {
   url = "https://www.dholerainsider.com/", nodeEnv = "production", siteKey = "test-site-key",
   submit = () => json({ success: true }),
   Component = ContactForm,
+  props = {},
 } = {}) {
   const previousUrl = window.location.href;
   const previousNodeEnv = process.env.NODE_ENV;
@@ -124,7 +131,7 @@ async function mountForm(t, {
       else process.env.NODE_ENV = previousNodeEnv;
     }
   });
-  const element = React.createElement(Component, { onClose: () => { closeCount++; } });
+  const element = React.createElement(Component, { onClose: () => { closeCount++; }, ...props });
   await act(() => root.render(strict ? React.createElement(React.StrictMode, null, element) : element));
 
   const change = async (name, value) => {
@@ -151,6 +158,99 @@ async function mountForm(t, {
     closeCount: () => closeCount,
   };
 }
+
+const eventProps = { title: upcomingEvent.popupTitle, eventDetails: upcomingEvent };
+
+test("the homepage event form shows the confirmed event and submits with event attribution", async (t) => {
+  const form = await mountForm(t, { props: eventProps, strict: true });
+  assert.match(document.body.textContent, /Dholera Investors Day/);
+  assert.match(document.body.textContent, /9 January 2027/);
+  assert.match(document.body.textContent, /Sector 63, Noida/);
+  assert.match(document.body.textContent, /10 AM - 7 PM IST/);
+  assert.equal(form.button().textContent, "Book Your Consultation");
+  assert.equal(form.renders.length, 0);
+  await form.fill();
+  assert.equal(form.renders.length, 1);
+  assert.equal(form.renders[0].theme, "light");
+  assert.equal(form.renders[0].size, "compact");
+  await form.verify();
+  await form.submit();
+  assert.deepEqual(JSON.parse(form.requests[0].body), { ...validLead, leadContext: "homepage-event" });
+  assert.match(document.querySelector('[role="status"]').textContent, /confirm your slot/);
+  assert.deepEqual(window.dataLayer, [
+    { event: "lead_form" },
+    { event: "form_submission_success", form_name: "homepage_event_popup", lead_source: "dholera_events" },
+  ]);
+});
+
+test("a verified homepage event booking reaches CRM with name, phone and trusted event tags", async (t) => {
+  serverConfig(t);
+  const form = await mountForm(t, { props: eventProps });
+  const upstream = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (url === "/api/country") return json({ country: "in" });
+    if (url === "/api/lead") return POST(leadRequest(JSON.parse(options.body)));
+    upstream.push({ url, ...options });
+    return url.includes("siteverify") ? json({ success: true }) : new Response(null, { status: 204 });
+  });
+  await form.fill("  Event Visitor  ");
+  await form.verify();
+  await form.submit();
+  assert.equal(upstream.length, 2);
+  assert.equal(new URLSearchParams(upstream[0].body).get("response"), "test-token");
+  assert.equal(upstream[1].headers.Authorization, "Bearer test-server-key");
+  assert.deepEqual(JSON.parse(upstream[1].body), {
+    fields: { name: "Event Visitor", phone: "+919876543210", source: "Dholera Insider" },
+    source: "Dholera Insider Website - Event Popup",
+    tags: ["Dholera Investment", "Website Lead", "Event Registration", "Homepage Event Popup",
+      upcomingEvent.popupTitle, upcomingEvent.date, upcomingEvent.location],
+  });
+  assert.match(document.body.textContent, /Thank You!/);
+});
+
+test("an event booking failure preserves the visitor's details and allows a verified retry", async (t) => {
+  let attempts = 0;
+  const form = await mountForm(t, {
+    props: eventProps,
+    submit: () => ++attempts === 1
+      ? json({ success: false, message: "CRM could not save the booking." }, 502)
+      : json({ success: true }),
+  });
+  await form.fill();
+  await form.verify();
+  await form.submit();
+  assert.match(form.alert(), /CRM could not save the booking/);
+  assert.equal(document.querySelector('input[name="fullName"]').value, "Test Visitor");
+  assert.deepEqual(window.dataLayer, []);
+  await form.verify("fresh-event-token");
+  await form.submit();
+  assert.equal(form.requests.length, 2);
+  assert.equal(JSON.parse(form.requests[1].body).recaptchaToken, "fresh-event-token");
+  assert.match(document.body.textContent, /Thank You!/);
+});
+
+test("the homepage event context cannot bypass CAPTCHA or send an invalid phone to CRM", async (t) => {
+  serverConfig(t);
+  const fetch = t.mock.method(globalThis, "fetch", () => assert.fail("invalid event bookings must not contact CRM"));
+  for (const fields of [{ phone: "not-a-phone" }, { recaptchaToken: "" }]) {
+    const response = await POST(leadRequest({ ...validLead, leadContext: "homepage-event", ...fields }));
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).success, false);
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("the event popup keeps keyboard focus inside and supports Escape", async (t) => {
+  const form = await mountForm(t, { props: eventProps });
+  const closeButton = document.querySelector('button[aria-label="Close form"]');
+  assert.equal(document.activeElement, closeButton);
+  await act(() => document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true })));
+  assert.equal(document.activeElement, form.button());
+  await act(() => document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true })));
+  assert.equal(document.activeElement, closeButton);
+  await act(() => document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+  assert.equal(form.closeCount(), 1);
+});
 
 test("visitors can fill the real name/phone inputs and submit current values through /api/lead", async (t) => {
   const form = await mountForm(t);

@@ -1,3 +1,5 @@
+import { upcomingEvent } from "../../dholera-events/upcoming-event";
+
 export const runtime = "nodejs";
 
 const TELECRM_URL =
@@ -107,6 +109,7 @@ export async function POST(request) {
   }
 
   const isContactPage = body?.formType === "contact-page";
+  const isHomepageEvent = body?.leadContext === "homepage-event";
   const country = typeof body?.country === "string" ? body.country.trim() : "";
 
   if (isContactPage && (!country || country.length > 100)) {
@@ -116,7 +119,7 @@ export async function POST(request) {
     });
   }
 
-  if (isContactPage && !/^\+\d{8,15}$/.test(phone)) {
+  if ((isContactPage || isHomepageEvent) && !/^\+\d{8,15}$/.test(phone)) {
     return reply(400, {
       success: false,
       message: "Please enter a valid international phone number.",
@@ -264,14 +267,23 @@ export async function POST(request) {
             ...(isContactPage ? { country } : {}),
           },
 
-          source: isContactPage
-            ? "Dholera Insider Website - Contact Form"
-            : "Dholera Insider Website",
+          source: isHomepageEvent
+            ? "Dholera Insider Website - Event Popup"
+            : isContactPage
+              ? "Dholera Insider Website - Contact Form"
+              : "Dholera Insider Website",
 
           tags: [
             "Dholera Investment",
             "Website Lead",
             ...(isContactPage ? ["Contact Form"] : []),
+            ...(isHomepageEvent ? [
+              "Event Registration",
+              "Homepage Event Popup",
+              upcomingEvent.popupTitle,
+              upcomingEvent.date,
+              upcomingEvent.location,
+            ] : []),
           ],
         }),
       },

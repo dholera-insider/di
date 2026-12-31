@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
+import { upcomingEvent } from "../dholera-events/upcoming-event";
 
 const ContactForm = dynamic(() => import("./Contactform"), {
   ssr: false,
@@ -25,9 +26,45 @@ const eligiblePages = new Set([
   "/investor/saudi-arabia",
 ]);
 
-function PagePopup() {
-  const [isOpen, setIsOpen] = useState(false);
+function hasOpenDialog() {
+  return document.querySelector('[role="dialog"]') ||
+    document.querySelector('[aria-modal="true"]');
+}
+
+function PagePopup({ isHomePage }) {
+  const [activePopup, setActivePopup] = useState(null);
+  const [eventCompleted, setEventCompleted] = useState(!isHomePage);
   const hasScrollTriggered = useRef(false);
+  const lockedScrollY = useRef(0);
+  const eventClosedAt = useRef(0);
+  const eventClosedScrollY = useRef(0);
+  const isOpen = activePopup !== null;
+
+  const handleClose = () => {
+    if (activePopup === "event") {
+      eventClosedAt.current = Date.now();
+      eventClosedScrollY.current = lockedScrollY.current;
+      setEventCompleted(true);
+    }
+    setActivePopup(null);
+  };
+
+  useEffect(() => {
+    if (!isHomePage) return;
+
+    let timer;
+    const showEvent = () => {
+      // Wait for a visitor's current dialog or mobile menu to close.
+      if (document.hidden || hasOpenDialog()) {
+        timer = window.setTimeout(showEvent, 1000);
+        return;
+      }
+      setActivePopup("event");
+    };
+
+    timer = window.setTimeout(showEvent, 5000);
+    return () => window.clearTimeout(timer);
+  }, [isHomePage]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -35,6 +72,7 @@ function PagePopup() {
     const { body, documentElement } = document;
     const scrollX = window.scrollX;
     const scrollY = window.scrollY;
+    lockedScrollY.current = scrollY;
     const popupPath = window.location.pathname;
     const previousRootOverflow = documentElement.style.overflow;
     const previousBodyStyles = {
@@ -72,8 +110,11 @@ function PagePopup() {
     };
   }, [isOpen]);
 
-  // Show once when scrolling reaches 40%.
+  // On home, the event comes first. Then wait eight seconds and another
+  // 160px of downward scrolling before allowing the regular 30% prompt.
   useEffect(() => {
+    if (!eventCompleted) return;
+
     let frameId = null;
 
     const checkScroll = () => {
@@ -98,17 +139,20 @@ function PagePopup() {
         return;
       }
 
-      // Avoid opening over any existing modal.
-      const existingModal = document.querySelector(
-        '[role="dialog"], [aria-modal="true"]'
-      );
+      if (isHomePage && (
+        Date.now() - eventClosedAt.current < 8000 ||
+        scrollTop < eventClosedScrollY.current + 160
+      )) {
+        return;
+      }
 
-      if (existingModal) {
+      // Avoid opening over any existing modal.
+      if (hasOpenDialog()) {
         return;
       }
 
       hasScrollTriggered.current = true;
-      setIsOpen(true);
+      setActivePopup("expert");
 
       // No further scroll checks are needed on this page.
       window.removeEventListener("scroll", handleScroll);
@@ -124,16 +168,29 @@ function PagePopup() {
       passive: true,
     });
 
+    // A visitor may scroll further before the cooldown finishes.
+    const cooldownTimer = isHomePage
+      ? window.setTimeout(checkScroll, 8000)
+      : null;
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.clearTimeout(cooldownTimer);
       if (frameId !== null) {
         window.cancelAnimationFrame(frameId);
       }
     };
-  }, []);
+  }, [isHomePage, eventCompleted]);
 
   return isOpen ? (
-    <ContactForm onClose={() => setIsOpen(false)} />
+    <ContactForm
+      key={activePopup}
+      onClose={handleClose}
+      {...(activePopup === "event" ? {
+        title: upcomingEvent.popupTitle,
+        eventDetails: upcomingEvent,
+      } : {})}
+    />
   ) : null;
 }
 
@@ -146,5 +203,5 @@ export default function TimedContactForm() {
     (eligiblePages.has(path) || path.startsWith("/investor/"));
 
   // Reset the popup and scroll trigger when the pathname changes.
-  return isEligible ? <PagePopup key={path} /> : null;
+  return isEligible ? <PagePopup key={path} isHomePage={path === "/"} /> : null;
 }

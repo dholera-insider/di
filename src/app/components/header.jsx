@@ -5,7 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
-import christmasLogo from "@/app/assets/icons/NewLogo-christmas.webp";
+import newYearLogo from "@/app/assets/icons/NewLogo-newyear-2027.jpeg";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineDown } from "react-icons/ai";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import { MenuIcon } from "lucide-react";
@@ -240,25 +240,25 @@ const Header = () => {
         <div className="absolute inset-0 bg-[#0b1d3a]"></div>
 
         <div className="w-full max-w-7xl mx-auto h-full flex justify-between items-center relative site-gutter">
-          {/* Christmas logo inspired by the festive DI reference. */}
+          {/* Blend the supplied artwork's navy background into the navbar. */}
           <MotionLink
             prefetch={prefetchLinks}
             href="/"
             aria-label="Dholera Insider home"
-            className="group shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6C343] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1d3a]"
+            className="group shrink-0 rounded-md pb-1 mix-blend-lighten focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6C343] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1d3a]"
             whileHover={{ scale: 1.025 }}
             whileTap={{ scale: 0.95 }}
           >
-            <div className="relative h-[72px] w-32 lg:w-28 xl:w-32">
+            <div className="relative h-[68px] w-[120px] overflow-hidden lg:h-[72px] lg:w-[126px]">
               <Image
-                src={christmasLogo}
-                alt="Dholera Insider Christmas logo with a Santa hat, decorated tree and gifts"
+                src={newYearLogo}
+                alt="Dholera Insider — Happy New Year 2027, with gold ribbons and fireworks"
                 fill
-                sizes="(min-width: 1280px) 128px, (min-width: 1024px) 112px, 128px"
-                className="object-contain"
+                sizes="(min-width: 1024px) 145px, 138px"
+                className="origin-top scale-[1.15] object-cover"
                 priority={!isInvestorPage && !isHomePage}
                 loading="eager"
-                quality={85}
+                quality={95}
                 placeholder="blur"
                 fetchPriority={isInvestorPage || isHomePage ? "auto" : "high"}
               />

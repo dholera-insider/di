@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { FaUser } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { CalendarDays, Clock3 } from "lucide-react";
 import InternationalPhoneInput, {
   getInternationalPhoneValue,
   isValidInternationalPhone,
@@ -10,7 +11,9 @@ import InternationalPhoneInput, {
 export default function ContactForm({
   onClose,
   title = "Talk to an Expert",
+  eventDetails,
 }) {
+  const isEvent = Boolean(eventDetails);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({ fullName: "", phone: "" });
   const [showPopup, setShowPopup] = useState(false);
@@ -23,6 +26,7 @@ export default function ContactForm({
   const submittingRef = useRef(false);
   const mountedRef = useRef(false);
   const closeTimerRef = useRef(null);
+  const dialogRef = useRef(null);
   const submissionHistoryRef = useRef({ count: 0, time: 0 });
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   const hasValidFields = Boolean(
@@ -116,7 +120,8 @@ export default function ContactForm({
         if (widgetIdRef.current === null) {
           widgetIdRef.current = window.grecaptcha.render(recaptchaRef.current, {
             sitekey: siteKey,
-            theme: "dark",
+            theme: isEvent ? "light" : "dark",
+            size: isEvent ? "compact" : "normal",
             callback: (token) => {
               if (!mountedRef.current || !verificationEligibleRef.current) return;
               setRecaptchaToken(token);
@@ -161,16 +166,37 @@ export default function ContactForm({
       window.clearTimeout(readinessTimer);
       script?.removeEventListener("error", loadingFailed);
     };
-  }, [siteKey, verificationEligible, showPopup]);
+  }, [siteKey, verificationEligible, showPopup, isEvent]);
 
   useEffect(() => {
-    const handleEscapeKey = (event) => {
-      if (event.key === "Escape") onClose?.();
+    const previousFocus = document.activeElement;
+    dialogRef.current?.querySelector("button")?.focus({ preventScroll: true });
+
+    const handleDialogKey = (event) => {
+      if (event.key === "Escape") {
+        onClose?.();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const controls = [...(dialogRef.current?.querySelectorAll(
+        'button:not(:disabled), input:not(:disabled):not([type="hidden"]), a[href], iframe, [tabindex="0"]'
+      ) || [])];
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
     };
 
-    document.addEventListener("keydown", handleEscapeKey);
+    document.addEventListener("keydown", handleDialogKey);
     return () => {
-      document.removeEventListener('keydown', handleEscapeKey);
+      document.removeEventListener("keydown", handleDialogKey);
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, [onClose]);
 
@@ -234,6 +260,7 @@ export default function ContactForm({
         body: JSON.stringify({
           fullName: formData.fullName.trim(),
           phone: getInternationalPhoneValue(formData.phone),
+          ...(isEvent ? { leadContext: "homepage-event" } : {}),
           ...(isLocalDevelopment
             ? { formType: "contact-modal" }
             : { recaptchaToken }),
@@ -267,8 +294,8 @@ export default function ContactForm({
         window.dataLayer.push({ event: "lead_form" });
         window.dataLayer.push({
           event: "form_submission_success",
-          form_name: "contact_us_form",
-          lead_source: "website_form",
+          form_name: isEvent ? "homepage_event_popup" : "contact_us_form",
+          lead_source: isEvent ? "dholera_events" : "website_form",
         });
       } catch {
         // Analytics must not change the outcome of a successful submission.
@@ -303,11 +330,14 @@ export default function ContactForm({
       aria-labelledby="contact-form-title"
     >
       <motion.div
+        ref={dialogRef}
         id="contact-form-container"
         initial={{ scale: 0.9, y: 50 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.9, y: 50 }}
-        className="my-auto bg-[#051A3A] text-[#FDFCFA] p-8 rounded-xl shadow-2xl border border-[#F6C343] max-w-md w-full relative"
+        className={isEvent
+          ? "relative my-auto w-full max-w-[380px] rounded-[20px] border-[3px] border-white bg-white text-[#162033] shadow-2xl"
+          : "my-auto bg-[#051A3A] text-[#FDFCFA] p-8 rounded-xl shadow-2xl border border-[#F6C343] max-w-md w-full relative"}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -316,7 +346,7 @@ export default function ContactForm({
             e.stopPropagation();
             handleClose();
           }}
-          className="absolute top-4 right-4 text-[#FDFCFA]/80 hover:text-[#F6C343] focus:outline-none"
+          className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full text-[#FDFCFA]/80 hover:text-[#F6C343] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6C343]"
           aria-label="Close form"
         >
           <svg
@@ -339,21 +369,41 @@ export default function ContactForm({
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-center mb-6"
+          className={isEvent
+            ? "rounded-t-[16px] bg-[#062a51] px-5 pb-7 pt-6 sm:px-6"
+            : "text-center mb-6"}
         >
           <h2
             id="contact-form-title"
-            className="text-xl md:text-3xl font-bold text-white mb-2"
+            className={isEvent
+              ? "max-w-[260px] pr-3 text-[32px] font-extrabold leading-[1.12] tracking-tight text-white"
+              : "text-xl md:text-3xl font-bold text-white mb-2"}
           >
             {title}
           </h2>
-          {/* <p className="text-[#FDFCFA]/80 text-sm">
-            Get Expert Guidance on Dholera Investment
-          </p> */}
+          {isEvent && (
+            <>
+              <div aria-hidden="true" className="mb-5 mt-4 h-2 w-[92px] rounded-full bg-[#ffe600]" />
+              <div className="space-y-3 text-sm font-bold leading-6 text-white">
+                <div className="flex items-start gap-3">
+                  <CalendarDays aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-[#ffe600]" />
+                  <p className="flex flex-wrap gap-x-2">
+                    <time dateTime={eventDetails.dateTime}>{eventDetails.date}</time>
+                    <span aria-hidden="true">|</span>
+                    <span>{eventDetails.location}</span>
+                  </p>
+                </div>
+                <p className="flex items-center gap-3">
+                  <Clock3 aria-hidden="true" className="h-6 w-6 shrink-0 text-[#ffe600]" />
+                  <span>{eventDetails.time} IST</span>
+                </p>
+              </div>
+            </>
+          )}
         </motion.div>
 
         {showPopup ? (
-          <div className="text-center py-8">
+          <div role="status" className={`text-center py-8 ${isEvent ? "px-6" : ""}`}>
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
@@ -376,23 +426,31 @@ export default function ContactForm({
                 </svg>
               </div>
             </motion.div>
-            <h3 className="text-2xl font-bold text-white mb-2">Thank You!</h3>
-            <p className="text-[#FDFCFA]/80">
-              Your request has been submitted successfully. We&apos;ll contact you
-              shortly.
+            <h3 className={`text-2xl font-bold mb-2 ${isEvent ? "text-[#051A3A]" : "text-white"}`}>Thank You!</h3>
+            <p className={isEvent ? "text-[#526071]" : "text-[#FDFCFA]/80"}>
+              {isEvent
+                ? "Your consultation request has been submitted. Our team will contact you to confirm your slot."
+                : "Your request has been submitted successfully. We'll contact you shortly."}
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            aria-label={isEvent ? "Event consultation booking" : "Expert callback request"}
+            aria-busy={isLoading}
+            className={isEvent ? "space-y-3.5 px-5 py-5 sm:px-6" : "space-y-5"}
+          >
             {errorMessage && (
-              <div role="alert" className="rounded-lg border border-[#B42318] bg-[#B42318]/15 p-3 text-sm text-[#FDFCFA]">
+              <div role="alert" className={`rounded-lg border border-[#B42318] p-3 text-sm ${isEvent ? "bg-[#B42318]/10 text-[#B42318]" : "bg-[#B42318]/15 text-[#FDFCFA]"}`}>
                 {errorMessage}
               </div>
             )}
 
             <div className="relative">
               <FaUser className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#6C7484]" />
+              <label htmlFor={isEvent ? "event-popup-name" : "contact-full-name"} className="sr-only">Full name</label>
               <input
+                id={isEvent ? "event-popup-name" : "contact-full-name"}
                 name="fullName"
                 placeholder="Full Name"
                 value={formData.fullName}
@@ -401,11 +459,12 @@ export default function ContactForm({
                 maxLength={200}
                 autoComplete="name"
                 disabled={isLoading}
-                className="w-full rounded-lg border border-[#2B364D] bg-[#FDFCFA] p-4 pl-12 text-[#162033] placeholder:text-[#6C7484] focus:outline-none focus:ring-2 focus:ring-[#F6C343]"
+                className={`w-full rounded-lg border bg-[#FDFCFA] p-4 pl-12 text-[#162033] placeholder:text-[#6C7484] focus:outline-none focus:ring-2 focus:ring-[#F6C343] ${isEvent ? "h-[54px] border-[#b8bcc3] shadow-sm" : "border-[#2B364D]"}`}
               />
             </div>
 
             <div className="relative">
+              <label htmlFor={isEvent ? "event-popup-phone" : "phone"} className="sr-only">Phone number</label>
               <InternationalPhoneInput
                 value={formData.phone}
                 onChange={(phone) => {
@@ -413,11 +472,13 @@ export default function ContactForm({
                   setErrorMessage("");
                 }}
                 inputProps={{
-                  id: "phone",
+                  id: isEvent ? "event-popup-phone" : "phone",
                   name: "phone",
                   placeholder: "Phone Number",
                   disabled: isLoading,
                 }}
+                inputClass={isEvent ? "!w-full !h-[54px] !rounded-lg !border !border-[#b8bcc3] !bg-[#FDFCFA] !py-3 !pl-14 !pr-4 !text-base !text-[#162033] !shadow-sm focus:!outline-none focus:!ring-2 focus:!ring-[#F6C343]" : undefined}
+                buttonClass={isEvent ? "!rounded-l-lg !border-[#b8bcc3] !bg-[#FDFCFA] hover:!bg-[#FDFCFA]" : undefined}
               />
             </div>
 
@@ -429,16 +490,16 @@ export default function ContactForm({
             </div>
 
             <button
-              id="common-popup-callback-btn"
+              id={isEvent ? "homepage-event-consultation-btn" : "common-popup-callback-btn"}
               type="submit"
               disabled={isLoading || (verificationEligible && !recaptchaLoaded)}
-              className="w-full py-3 px-6 bg-[#F6C343] text-[#051A3A] rounded-lg hover:bg-[#FDFCFA] transition-all shadow-lg hover:shadow-[#F6C343]/20 font-semibold disabled:opacity-70 disabled:cursor-not-allowed"
+              className={`w-full py-3 px-6 text-[#051A3A] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#051A3A] focus-visible:ring-offset-2 disabled:opacity-70 disabled:cursor-not-allowed ${isEvent ? "min-h-[54px] bg-[#ffc438] hover:bg-[#efb52a] font-bold" : "bg-[#F6C343] hover:bg-[#FDFCFA] shadow-lg hover:shadow-[#F6C343]/20 font-semibold"}`}
             >
               {isLoading
                 ? "Submitting..."
                 : verificationEligible && !recaptchaLoaded
                   ? "Loading verification..."
-                  : "Get a Call Back"}
+                  : isEvent ? "Book Your Consultation" : "Get a Call Back"}
             </button>
           </form>
         )}
