@@ -99,11 +99,11 @@ test("the homepage event opens at five seconds with the confirmed details, inclu
   await popup.tick(4999);
   assert.equal(popup.title(), undefined);
   await popup.tick(1);
-  assert.equal(popup.title(), "Dholera Investors Day");
+  assert.equal(popup.title(), "India's biggest Investor event");
   assert.match(document.body.textContent, /9 January 2027 \| Sector 63, Noida/);
   assert.equal(document.querySelectorAll('[role="dialog"]').length, 1);
   await popup.tick(20000);
-  assert.equal(popup.title(), "Dholera Investors Day");
+  assert.equal(popup.title(), "India's biggest Investor event");
 });
 
 test("fast scrolling cannot open the expert popup before the event", async t => {
@@ -111,9 +111,9 @@ test("fast scrolling cannot open the expert popup before the event", async t => 
   await popup.scroll(2000);
   assert.equal(popup.title(), undefined);
   await popup.tick(5000);
-  assert.equal(popup.title(), "Dholera Investors Day");
+  assert.equal(popup.title(), "India's biggest Investor event");
   await popup.scroll(3000);
-  assert.equal(popup.title(), "Dholera Investors Day");
+  assert.equal(popup.title(), "India's biggest Investor event");
 });
 
 test("after event dismissal, both eight seconds and more scrolling are required", async t => {
@@ -167,7 +167,7 @@ test("the event waits for another dialog to close instead of covering it", async
   assert.equal(document.querySelectorAll('[role="dialog"]').length, 1);
   other.remove();
   await popup.tick(1000);
-  assert.equal(popup.title(), "Dholera Investors Day");
+  assert.equal(popup.title(), "India's biggest Investor event");
 });
 
 test("the later expert popup also waits while another dialog is open", async t => {
@@ -214,7 +214,7 @@ test("navigation cancels the homepage timer and resets it for a new homepage vis
   await popup.tick(4999);
   assert.equal(popup.title(), undefined);
   await popup.tick(1);
-  assert.equal(popup.title(), "Dholera Investors Day");
+  assert.equal(popup.title(), "India's biggest Investor event");
 });
 
 test("closing the event restores body styles and keeps the visitor's scroll position", async t => {

@@ -2,6 +2,7 @@
 export const upcomingEvent = {
   title: "DholeraNowOrNever",
   popupTitle: "Dholera Investors Day",
+  popupHeading: "India's biggest Investor event",
   date: "9 January 2027",
   dateTime: "2027-01-09",
   day: "9",

@@ -159,11 +159,11 @@ async function mountForm(t, {
   };
 }
 
-const eventProps = { title: upcomingEvent.popupTitle, eventDetails: upcomingEvent };
+const eventProps = { title: upcomingEvent.popupHeading, eventDetails: upcomingEvent };
 
 test("the homepage event form shows the confirmed event and submits with event attribution", async (t) => {
   const form = await mountForm(t, { props: eventProps, strict: true });
-  assert.match(document.body.textContent, /Dholera Investors Day/);
+  assert.equal(document.getElementById("contact-form-title").textContent, "India's biggest Investor event");
   assert.match(document.body.textContent, /9 January 2027/);
   assert.match(document.body.textContent, /Sector 63, Noida/);
   assert.match(document.body.textContent, /10 AM - 7 PM IST/);

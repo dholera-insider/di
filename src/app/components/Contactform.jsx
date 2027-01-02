@@ -376,7 +376,7 @@ export default function ContactForm({
           <h2
             id="contact-form-title"
             className={isEvent
-              ? "max-w-[260px] pr-3 text-[32px] font-extrabold leading-[1.12] tracking-tight text-white"
+              ? "pr-10 text-[28px] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[32px]"
               : "text-xl md:text-3xl font-bold text-white mb-2"}
           >
             {title}
@@ -384,17 +384,17 @@ export default function ContactForm({
           {isEvent && (
             <>
               <div aria-hidden="true" className="mb-5 mt-4 h-2 w-[92px] rounded-full bg-[#ffe600]" />
-              <div className="space-y-3 text-sm font-bold leading-6 text-white">
-                <div className="flex items-start gap-3">
-                  <CalendarDays aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-[#ffe600]" />
-                  <p className="flex flex-wrap gap-x-2">
+              <div className="space-y-3 text-[clamp(0.75rem,3.5vw,0.875rem)] font-bold leading-6 text-white">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <CalendarDays aria-hidden="true" className="h-5 w-5 shrink-0 text-[#ffe600] sm:h-6 sm:w-6" />
+                  <p className="flex flex-nowrap items-center gap-x-1 whitespace-nowrap sm:gap-x-2">
                     <time dateTime={eventDetails.dateTime}>{eventDetails.date}</time>
                     <span aria-hidden="true">|</span>
                     <span>{eventDetails.location}</span>
                   </p>
                 </div>
-                <p className="flex items-center gap-3">
-                  <Clock3 aria-hidden="true" className="h-6 w-6 shrink-0 text-[#ffe600]" />
+                <p className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
+                  <Clock3 aria-hidden="true" className="h-5 w-5 shrink-0 text-[#ffe600] sm:h-6 sm:w-6" />
                   <span>{eventDetails.time} IST</span>
                 </p>
               </div>

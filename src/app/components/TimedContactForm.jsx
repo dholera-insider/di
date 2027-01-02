@@ -187,7 +187,7 @@ function PagePopup({ isHomePage }) {
       key={activePopup}
       onClose={handleClose}
       {...(activePopup === "event" ? {
-        title: upcomingEvent.popupTitle,
+        title: upcomingEvent.popupHeading,
         eventDetails: upcomingEvent,
       } : {})}
     />
